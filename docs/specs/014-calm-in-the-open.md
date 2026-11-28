@@ -2,7 +2,8 @@
 <!-- filename: 014-calm-in-the-open.md -->
 
 **Status:** locked — co-authored with Shakil (2026-11-26: "build it", "go with the rec", issues on with no
-promises); built · **Date:** 2026-11-26 · **Scope:** suite-wide (calm itself)
+promises); built. R10 is a draft proposal (2026-11-28), built on a branch, pending the person's lock
+· **Date:** 2026-11-26 · **Scope:** suite-wide (calm itself)
 
 How calm is developed now that it's a public repo: what guards a push, how changes land, and how other
 people can reach it.
@@ -57,6 +58,15 @@ It becomes a public issue only when it's free of that.
   no promise of a reply or a merge.
 - **R9 (Ubiquitous).** A downstream report-drop shall be written to the private inbox; it shall be filed
   as a public issue only on the person's say, once it holds no private detail.
+- **R10 (Optional; draft proposal, 2026-11-28).** WHERE the private skip list names a repo and a path
+  pattern, the guard shall not check added lines in matching files of that repo. Commit messages are
+  always checked. A pattern matches one path segment per part, and `*` never crosses `/`, so a broad
+  pattern can't switch the guard off for a whole repo by accident.
+  The skip list lives beside the term list, in the private notes repo, so what is skipped stays private.
+  Why (from a false positive in a downstream catalogue): some files are third-party data, such as book
+  titles, that can't be reworded. The subtract-first options were weighed and declined. Rewording would
+  change the data. Leaving the file out would drop a public record the repo needs. Removing the term
+  from the list would weaken the guard everywhere, to fix one file.
 
 ## Not this (non-goals)
 
@@ -85,6 +95,8 @@ Related: Amendment 4 (calm tooling — silent, frugal, a `command` hook over an 
   `~/Projects/calm-private/privacy-terms.txt` (one term per line, word edges, `#` comments), checks every
   commit not yet on a remote (`--branches --not --remotes`), and exits 2 with the note on a match.
   Any internal error exits 0 — except a match, which always blocks.
+  The skip list (R10) is `~/Projects/calm-private/privacy-skip.txt`: one `owner/repo glob` per line,
+  `#` comments, each glob matched segment by segment against the file's path in the repo.
 - **The landing rule:** written into calm's `CLAUDE.md` beside "always autopush".
 - **Others:** `CONTRIBUTING.md` (a few lines) and `.github/ISSUE_TEMPLATE/note.md`.
 - **Spec 008:** its non-goal "no external contributors" and its report-drop fallback are updated to point
@@ -104,6 +116,9 @@ Related: Amendment 4 (calm tooling — silent, frugal, a `command` hook over an 
 - [x] `CONTRIBUTING.md` + `.github/ISSUE_TEMPLATE/note.md` (R8); watch set to participating.
 - [x] The landing rule in `CLAUDE.md`; merged branches deleted (R6, R7).
 - [x] Spec 008's report-drop goes to the private inbox first (R9).
+- [ ] The private skip list (R10). Built on the branch and tested by hand 2026-11-28 (a listed file is
+      skipped, the same file blocks without the list, a term in a commit message still blocks, a bare
+      `*` matches no nested file). Ticked when the person locks R10.
 
 ## Constitution Check
 
@@ -111,7 +126,10 @@ Related: Amendment 4 (calm tooling — silent, frugal, a `command` hook over an 
    stdlib script), I and IV (issues never become an accusing inbox; no promise means no debt), VII (the
    guard blocks and explains; it never rewrites a commit itself).
 2. **Violates:** none — confirmed against the Articles and banned patterns. No notifications, no counts.
+   R10 is a bypass of the guard X rests on. It stays within X because it is private, opt-in per repo
+   and per file, path-aware (no repo-wide skip by accident), and never skips commit messages.
 3. **Subtracts:** the per-commit worry of "did that just publish something private"; the expectation that
-   an issue is owed a reply; spec 008's public-issue default.
+   an issue is owed a reply; spec 008's public-issue default. R10 subtracts the choice between
+   weakening the term list and leaving third-party data out of a public repo.
 4. **Calm:** silent when clean, silent on machines without the list, one plain note when it catches
    something; the quiet path (no issues, no reports) is the normal one.
