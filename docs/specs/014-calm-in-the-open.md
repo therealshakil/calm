@@ -2,8 +2,8 @@
 <!-- filename: 014-calm-in-the-open.md -->
 
 **Status:** locked — co-authored with Shakil (2026-11-26: "build it", "go with the rec", issues on with no
-promises); built. R10 is a draft proposal (2026-11-28), built on a branch, pending the person's lock
-· **Date:** 2026-11-26 · **Scope:** suite-wide (calm itself)
+promises); built. R10 added and locked 2026-11-29 ("lock it") · **Date:** 2026-11-26 · **Scope:**
+suite-wide (calm itself)
 
 How calm is developed now that it's a public repo: what guards a push, how changes land, and how other
 people can reach it.
@@ -58,7 +58,7 @@ It becomes a public issue only when it's free of that.
   no promise of a reply or a merge.
 - **R9 (Ubiquitous).** A downstream report-drop shall be written to the private inbox; it shall be filed
   as a public issue only on the person's say, once it holds no private detail.
-- **R10 (Optional; draft proposal, 2026-11-28).** WHERE the private skip list names a repo and a path
+- **R10 (Optional; locked 2026-11-29).** WHERE the private skip list names a repo and a path
   pattern, the guard shall not check added lines in matching files of that repo. Commit messages are
   always checked. A pattern matches one path segment per part, and `*` never crosses `/`, so a broad
   pattern can't switch the guard off for a whole repo by accident.
@@ -116,9 +116,8 @@ Related: Amendment 4 (calm tooling — silent, frugal, a `command` hook over an 
 - [x] `CONTRIBUTING.md` + `.github/ISSUE_TEMPLATE/note.md` (R8); watch set to participating.
 - [x] The landing rule in `CLAUDE.md`; merged branches deleted (R6, R7).
 - [x] Spec 008's report-drop goes to the private inbox first (R9).
-- [ ] The private skip list (R10). Built on the branch and tested by hand 2026-11-28 (a listed file is
-      skipped, the same file blocks without the list, a term in a commit message still blocks, a bare
-      `*` matches no nested file). Ticked when the person locks R10.
+- [x] The private skip list (R10). Tested by hand 2026-11-28: a listed file is skipped, the same file
+      blocks without the list, a term in a commit message still blocks, a bare `*` matches no nested file.
 
 ## Constitution Check
 
