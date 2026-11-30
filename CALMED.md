@@ -9,6 +9,8 @@ Opted in to calm as law, with any departure written down as a scoped exception.
 
 - **[calm-firefox](https://github.com/therealshakil/calm-firefox)** — a calm skin for Firefox: a static
   theme, a declutter stylesheet and calm prefs, for any OS. No exceptions.
+- **[calm-github](https://github.com/therealshakil/calm-github)** — a calm skin for github.com: one user
+  stylesheet, ink and paper, following the OS. Exceptions: clay on links; pastel state marks; no hand.
 - **[calm-desktop](https://github.com/therealshakil/calm-desktop)** — the calm desktop for a Linux Mint
   Cinnamon laptop: themes, icons, a slim bar and dock, light / mixed / dark. No exceptions.
 - **[calm-wallpapers](https://github.com/therealshakil/calm-wallpapers)** — a small, hand-made set of
