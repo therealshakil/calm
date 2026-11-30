@@ -11,6 +11,8 @@ Opted in to calm as law, with any departure written down as a scoped exception.
   theme, a declutter stylesheet and calm prefs, for any OS. No exceptions.
 - **[calm-github](https://github.com/therealshakil/calm-github)** — a calm skin for github.com: one user
   stylesheet, ink and paper, following the OS. Exceptions: clay on links; pastel state marks; no hand.
+- **[calm-hackernews](https://github.com/therealshakil/calm-hackernews)** — Hacker News in ink and paper:
+  one user stylesheet, light and dark, following the OS. Exception: clay on the boxed Y.
 - **[calm-desktop](https://github.com/therealshakil/calm-desktop)** — the calm desktop for a Linux Mint
   Cinnamon laptop: themes, icons, a slim bar and dock, light / mixed / dark. No exceptions.
 - **[calm-wallpapers](https://github.com/therealshakil/calm-wallpapers)** — a small, hand-made set of
