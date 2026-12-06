@@ -12,6 +12,11 @@ gathered here, they belong to the project and are inherited alongside the identi
 - **Calm clickable links.** Reference any file/doc/URL as a labelled Markdown link — never a bare path.
   The label *is* the link (compact — one thing to read), with a trailing `↗` for the open affordance:
   `[Warm near-black ↗](url)`. The glyph is a small delight, not decoration.
+- **HTML opens in the browser, always.** A page to look at (a preview, a mock, a review list, a report)
+  goes as an `http://localhost` link: serve its folder first
+  (`python3 -I -m http.server <port> --bind 127.0.0.1 --directory <dir>`), then link
+  `[Review list ↗](http://127.0.0.1:<port>/page.html)`. Never `file://`: on many desktops a clicked
+  `file://` link opens the file manager or an editor, not the browser.
 - **Show design decisions, don't describe them.** For any visual choice, render the real options and show
   them — montaged into one Figma-like board (light/dark, surfaces side by side) so they're glanceable at
   once, not narrated in prose or shown one page at a time. Default to this for design specs.
@@ -51,7 +56,7 @@ checkpoint patterns, and ND decision-fatigue / cognitive-load sources.
 
 - **calm-Markdown** (the eight rules, [`002-calm-markdown.md`](./002-calm-markdown.md)) for everything.
 - One voice across README / CLI / docs; a `humans.txt`; ASCII display headers (identity §6).
-- **Judge type and design specimens locally** (`open` → `file://`) — the remote Artifact CSP blocks fonts,
+- **Judge type and design specimens locally** (served on `localhost`, as above) — the remote Artifact CSP blocks fonts,
   base64 data URIs included.
 - **Verify visual work headlessly before showing it** — render new/changed layouts at ~3 widths
   (desktop / mid / mobile), in light and dark. *Caveat:* headless `--window-size` does **not** drive the
