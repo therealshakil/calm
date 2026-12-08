@@ -1,6 +1,6 @@
 ---
 name: calm-ds
-description: The calm design system — the look and the words for every surface built the calm way. Use whenever building or restyling anything visual or written-for-reading: an artifact, HTML page, mockup, wireframe, poster, UI, component, chart, dashboard, README, slide, wallpaper, or CSS. Also use when choosing colours, type, or spacing, when writing microcopy, empty states or error text, and when a bundled or generic design skill (artifact-design, frontend-design, high-end-visual-design, dataviz) would otherwise set the aesthetic. Monochrome ink-on-paper, one clay accent, four locked faces, hand-made not templated.
+description: "The calm design system — the look and the words for every surface built the calm way. Use whenever building or restyling anything visual or written-for-reading: an artifact, HTML page, mockup, wireframe, poster, UI, component, chart, dashboard, README, slide, wallpaper, or CSS. Also use when choosing colours, type, or spacing, when writing microcopy, empty states or error text, and when a bundled or generic design skill (artifact-design, frontend-design, high-end-visual-design, dataviz) would otherwise set the aesthetic. Monochrome ink-on-paper, one clay accent, four locked faces, hand-made not templated."
 ---
 
 # calm-ds
