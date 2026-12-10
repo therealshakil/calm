@@ -51,27 +51,30 @@ A **Chair** (`heavy`, the invoking session) synthesises; it does not vote.
 - **Strong models first, cross-family preferred.** Never put a weak model on a `heavy` seat just to
   tick a diversity box. Spread seats across distinct model families whenever strong models from two
   or more families are available.
-- **In-host by default.** Use the current host's native subagent tiers or aliases. When only one
-  model family is available (or cross-host is disabled), run anyway and label the synthesis plainly:
-  `single-family, framing diversity only`.
-- **Opt-in cross-host seating.** Cross-host and cross-vendor calls stay off until enabled once in
-  `~/.config/calm/council.json` (never committed to git), naming `allow_cross_host`, `allow_vendors`,
-  and `allow_families`. Use [`scripts/seat.py`](./scripts/seat.py) to plan and dispatch bridged seats
-  via `-p --output-format json` (`--tools ""` on `claude`; unmounted-workspace `--sandbox` in an
-  empty temp `cwd` on `agy`).
-- **Routing honesty.** Calling `claude -p` routes directly to Anthropic; Claude models served inside
-  `agy` route through Google's infrastructure (subject to the Google account's consumer vs Workspace
-  telemetry terms), so partner-hosted models require both `google` and `anthropic` in `allow_vendors`.
-- **Graceful fallback.** On quota (HTTP 429), unknown model ID, or per-seat timeout (default 90s),
-  `seat.py` falls back to the next eligible strong model or in-host tier and records it. If a seat
-  still fails, the Chair proceeds while at least three returned and names the missing lens.
+- **First-run confirmation (once per situation).** Run `scripts/seat.py plan --current-host <claude|agy>`
+  before convening. If `prompt_needed` is non-null (`both_clis` when both `claude` and `agy` are
+  installed, or `agy_partner` when only `agy` is installed), ask that one neutral question and save
+  the answer via `scripts/seat.py configure --situation <id> --enable <yes|no>`. Never ask twice for
+  the same situation; if only `claude` is installed, ask nothing.
+- **Fail-closed config.** If `~/.config/calm/council.json` exists but is malformed or unreadable,
+  `seat.py` fails closed to current-host only and reports `config_error` for the seating line.
+- **Routing honesty.** When both CLIs are installed, direct `claude -p` (Anthropic) precedes `agy`
+  partner Claude. Partner Claude models inside `agy` route through Google's infrastructure (subject
+  to consumer vs Workspace telemetry terms), require explicit opt-in (`allow_partner_models: true`),
+  and are labelled `claude via agy/Google` on the seating line.
+- **Graceful fallback cascade.** On quota (HTTP 429 / usage limit), access error (403/404), unknown
+  model, or deleted CLI, `seat.py` cascades without mutating `council.json`: same CLI → other
+  opted-in CLI's native family → opted-in partner models → current host's native subagents. If all
+  seats land on one family, label it `single-family, framing diversity only`. Drop a seat only if
+  every option fails or times out (default 90s), keeping the three-seat floor and naming the lens.
 
 ## How it runs
 
 1. **Frame** the decision in one neutral line: the question, real options, constraints, and what
    "right" looks like. If any is missing, ask the person first (reqs before research).
-2. **Convene** in parallel in independent contexts (no cross-talk yet), using native subagents and
-   any opted-in bridged seats via `scripts/seat.py`.
+2. **Plan and convene** via `scripts/seat.py plan --current-host <claude|agy>`, handling any one-time
+   `prompt_needed` first, then spawn advisors in parallel in independent contexts (native subagents
+   plus opted-in bridged seats via `scripts/seat.py invoke`).
 3. **Ground, don't assert:** every persona cites a source or flags the claim for the verify-queue.
    Confidence plus source, never flat certainty.
 4. **Anonymised cross-review:** give each persona the others' takes with names and roles stripped,
@@ -84,8 +87,8 @@ Each persona returns at most 150 words in Round 1 and 100 words in Round 2.
 ## Output (glanceable, calm)
 
 - **The decision:** the question, restated in one line.
-- **Seating:** one passive line naming every host, model, and family that ran (plus any fallback, or
-  `single-family, framing diversity only` when one family ran).
+- **Seating:** one passive line naming every host, model, route, and family that ran (plus any
+  fallback, missing-CLI notice, config error, or `single-family, framing diversity only`).
 - **The lenses:** one line each: where every advisor landed.
 - **Where they agreed and clashed:** the real fault line, not a tally. Flag easy consensus as a risk.
 - **Blind spots:** what the room nearly missed.
@@ -98,8 +101,8 @@ Each persona returns at most 150 words in Round 1 and 100 words in Round 2.
 - **Advisory only:** recommends; never executes, files, or decides (Amendment 3, Article VII).
 - **No false certainty:** confidence is stated and sourced; disagreement is reported, not smoothed.
 - **No cheerleading, no yes-closers:** state what's true, then stop.
-- **Private by construction:** off-by-default cross-host/vendor opt-in, passive disclosure, no
-  aggregators or paid APIs, no telemetry (Article X).
+- **Private by construction:** off-by-default one-time opt-in, fail-closed invalid config, passive
+  route disclosure, no aggregators or paid APIs, no telemetry (Article X).
 
 ---
 
