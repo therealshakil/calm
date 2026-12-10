@@ -10,6 +10,14 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-10 · Cross-host council first-run opt-in and fallback cascade
+
+**Q:** Should cross-host council seating turn on silently when both CLIs are installed, or ask once on first opportunity? And how should it handle `agy` alone with partner Claude models, quota exhaustion, access errors, and deleted CLIs?
+**Found:** Constitution steward flagged silent first-use cross-vendor egress as Article VII/X slippage (since `calm-council` is global and `claude` vs `agy` carry distinct privacy/telemetry terms) and flagged a missing sad path when an existing `council.json` is malformed or unreadable (must fail closed). Asking once on the first cross-family opportunity (`both_clis` when `claude` and `agy` are installed, or `agy_partner` when only `agy` is installed) and persisting `asked_situations` in `~/.config/calm/council.json` removes manual JSON setup without crossing a vendor boundary unasked or repeating a yes-tax. For resilience, a seat that hits quota (429 / usage limit), access/entitlement error (403/404), vanished model, or a deleted CLI should cascade across same CLI → other opted-in CLI's native family → opted-in partner models (labelled `claude via agy/Google`) → current host's native subagents without mutating `council.json`, so quota resets or CLI reinstalls recover automatically.
+**Decided:** Option 2 locked with the maintainer (2026-12-10): one-time first-run confirmation per situation, fail-closed invalid config, cross-CLI fallback cascade, and live binary checks on every run. No Amendment 9 needed (Amendment 8 covers it). → `docs/specs/017-dynamic-council-bridge.md`.
+**Verify later:** Exact Claude Code quota-exhausted error wording (matched conservatively on 429 / quota / usage limit); `agy` partner Claude quota reset cadence.
+**Sources:** Constitution steward review (2026-12-10) · `docs/specs/017-dynamic-council-bridge.md` · `docs/research.md` (2026-12-09 Apple/Copilot opt-in norms and live 429 check).
+
 ## 2026-12-10 · Prompt Warden retired
 
 **Q:** Under Spec 016 (thin `.claude/` pointers), should `.claude/warden/` stay Claude-only, move to `scripts/`, port to dual-host, or retire?

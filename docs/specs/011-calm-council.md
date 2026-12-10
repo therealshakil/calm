@@ -63,8 +63,9 @@ For a one-way-door decision, convene a panel and synthesise:
   (research-method, qualified voice).
 - **Private by construction (amended 2026-12-10 by Spec 017).** Runs on the person's own decision context
   via the host's native subagent tool by default, or via opted-in local cross-host CLIs (`claude` / `agy`)
-  enabled once in `~/.config/calm/council.json` per host and vendor — no third-party aggregators, no paid
-  multi-vendor APIs, no telemetry (Article X). Every synthesis names the hosts, models, and families that ran.
+  and partner models confirmed once on first opportunity and persisted to `~/.config/calm/council.json` —
+  no third-party aggregators, no paid multi-vendor APIs, no telemetry (Article X). Every synthesis names the
+  hosts, models, and families that ran.
 - **No cheerleading, no yes-closers.** State what's true, then stop (`AGENTS.md`).
 
 ## Not this (non-goals)
@@ -100,8 +101,8 @@ For a one-way-door decision, convene a panel and synthesise:
   and decide directly.
 - **R6 (Ubiquitous, amended 2026-12-10 by Spec 017).** The council shall run on the person's own context
   with no third-party data aggregator, no paid API dependency, and no telemetry (Article X); cross-host
-  and cross-vendor CLI calls are off by default and permitted only via one-time local opt-in per host and
-  vendor (`~/.config/calm/council.json`), using stdlib-only local CLI invocation (Amendment 8).
+  and partner-model calls stay off by default until confirmed once on first opportunity and saved per host,
+  vendor, and family in `~/.config/calm/council.json`, using stdlib-only local CLI invocation (Amendment 8).
 - **R7 (State-driven).** WHILE synthesising, the assistant shall return the glanceable format (decision ·
   lenses · fault line · blind spots · recommendation + confidence · verify-queue · you-lock), with no
   cheerleading and no yes-closer.
@@ -123,8 +124,8 @@ the council too.
   Seats map to capability tiers (`heavy`: Chair, Contrarian, First-principles; `standard`: Executor; `light` or
   `standard`: Subtractor, ND/User) resolved at run time from host tiers/aliases plus optional `~/.config/calm/council.json`.
   See [`017-dynamic-council-bridge.md`](./017-dynamic-council-bridge.md).
-- **No Constitution amendment.** Operationalises research-method + Articles VII/X + Amendment 3; adds no
-  new law.
+- **Constitution grounding (updated 2026-12-10).** Operationalises research-method + Articles VII/X +
+  Amendment 3; cross-host local CLI calls are governed by Amendment 8 and Spec 017 (no new Amendment needed).
 - **Open (revisit after use).** Whether the anonymised cross-review round stays always-on or becomes
   optional for smaller calls. Default: on.
 
@@ -133,8 +134,9 @@ the council too.
 1. **Serves:** the research-method (verify-first, qualified voice, the human keeps the judgement), the
    Build Gate (friction before a one-way door — Amendment 2), Amendment 3 (the person locks), and *loose
    human / strict machine* (the assistant owns the disciplined stress-test).
-2. **Violates:** none (anchored to Amendment 8 and Spec 017 for opted-in local cross-host CLIs) — advisory,
-   stdlib-only local bridge, no external dep, off-by-default vendor opt-in; guardrails protect VII and X.
+2. **Violates:** none (anchored to Amendment 8 and Spec 017 for opted-in local cross-host CLIs) —
+   advisory, stdlib-only local bridge, no external dep, off-by-default one-time opt-in per host/vendor;
+   guardrails protect VII and X.
 3. **Subtracts:** builds on the host's native subagent tool and installed local CLIs — no SDK, no paid API,
    no external skill — and leaves behind unlabelled single-model theatre, aggregators, unlicensed code, and
    hard-coded model aliases.
