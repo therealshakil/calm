@@ -152,12 +152,14 @@ These govern the work and the working relationship as strictly as the Articles g
 - **Signature craft in docs & CLI.** The dev surfaces carry one hand — ASCII display-type headers, a
   consistent voice across README / CLI / docs, and a `humans.txt`. Calm doesn't mean characterless;
   personality without colour.
-- **One host, until we officially say otherwise — assume Claude Code.** The suite's tooling assumes a
-  single agent host (Claude Code today); build for that substrate, not a portable multi-LLM layer.
-  **Supporting many LLMs is not calm** — it's branching, drift, and a choice no one asked for. **Making the
-  person tweak or remember host-specific settings is not calm** — the assistant owns that, once and
-  durably (loose human, strict machine). Where host setup is unavoidable, persist it in-repo so it's just
-  done, never re-explained. Revisit only on an explicit, official call — never by accident.
+- **Host-neutral by default; persist host wiring once (Amendment 8).** Canonical rules, skills, and hook
+  scripts live in host-neutral files (`AGENTS.md`, `.agents/skills/`, `scripts/`) so calm runs the same on
+  the hosts the person actually uses (Claude Code and Antigravity CLI `agy` today), with thin pointers per
+  host. **Building an unbounded multi-LLM framework is still not calm** — support only real hosts in daily
+  use, via shared open standards, never an abstraction layer for hypothetical clients. **Making the person
+  tweak or remember host-specific settings is not calm** — the assistant owns that, once and durably
+  (loose human, strict machine). Where host setup is unavoidable, persist it in-repo so it's just done,
+  never re-explained.
 - **Calm tooling — silent, efficient, frugal; ease, don't pre-empt.** The suite's own tooling obeys the
   calm it ships. It runs **silent** (visible-but-quiet, no noise), **efficient** (fast, deterministic where
   it can be), and **token-frugal** — a shell/`command` hook costs ~nothing; reach for an LLM only where
@@ -243,6 +245,17 @@ not one indivisible thing; it comes in layers, and projects want different ones.
 explicit, documented opt-in keeps the law strong where it's chosen and absent where it isn't. The Articles
 are unchanged.
 
+**8. (2026-12-10) — Host-neutral by default; Claude Code and `agy` as first-class hosts.**
+Revises the "One host, assume Claude Code" working principle and the adopter pointer line in *How apps
+inherit this*: canonical rules move to `AGENTS.md`, skills to `.agents/skills/`, and hooks to shared stdlib
+scripts, with thin per-host pointers (`CLAUDE.md`, `.claude/`, `.agents/hooks.json`). Allows opt-in
+cross-host calls between installed CLIs (such as seating another host's model on the calm council).
+*Rationale:* daily work now spans both Claude Code and Antigravity CLI (`agy`), `AGENTS.md` and `SKILL.md`
+have converged as shared standards so portability adds pointers rather than a framework, and live checks
+confirmed that cross-family council seating needs explicit cross-host calls (`docs/research.md`,
+2026-12-09). Supporting only the hosts actually in daily use preserves restraint; an unbounded multi-LLM
+abstraction layer remains out. Governed by Specs 016 and 017. The Articles are unchanged.
+
 ## Periodic review
 
 On a cadence (each release, and at least monthly), a short review per app: does it still honour each
@@ -266,7 +279,7 @@ is logged in `docs/research.md`.
 
 - **The suite** — calm itself and the calm tools on the roster below.
 - **Full-calm adopters** — repos that opt in, in writing. A full-calm adopter is named `calm-<something>`
-  and its `CLAUDE.md` says it takes calm as law (the template is in [`ADOPTING.md`](./ADOPTING.md)). It may
+  and its `AGENTS.md` (or `CLAUDE.md`) says it takes calm as law (the template is in [`ADOPTING.md`](./ADOPTING.md)). It may
   hold named, scoped exceptions written down in the project, as calm-lg-remote does for colour; everything
   not listed follows calm.
 

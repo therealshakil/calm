@@ -1,31 +1,34 @@
 # Welcome to calm
 
-This guide sets calm up as the way Claude Code works on your machine, in every project.
+This guide sets calm up as the way your AI assistant works on your machine, in every project,
+across Claude Code and Antigravity CLI (`agy`).
 It's an opt-in. Nothing here changes a project's own rules or look; that's what
 [`ADOPTING.md`](./ADOPTING.md) is for.
 
-Paste this file into a Claude Code session and say "set me up". It goes one step at a time,
+Paste this file into a Claude Code or `agy` session and say "set me up". It goes one step at a time,
 and you can stop after any step and pick up later.
 
 ## What you get
 
-- **The register:** how the assistant behaves — soft, plain, few questions, no cheerleading.
+- **The register:** how the assistant behaves: soft, plain, few questions, no cheerleading.
   It classifies work before building, drafts specs for you to lock, and never rushes you.
 - **The voice and the writing style:** [`docs/calm-language.md`](./docs/calm-language.md) and
   [`docs/specs/002-calm-markdown.md`](./docs/specs/002-calm-markdown.md).
-- **Three skills:** `calm-ds` (the design system, for anything visual), `calm-council` (independent
-  advisors for a hard decision), and `drift` (calm ASCII art).
+- **Four skills:** `calm-ds` (the design system, for anything visual), `calm-council` (independent
+  advisors for a hard decision), `constitution-steward` (a second pair of eyes on the Check),
+  and `drift` (calm ASCII art).
 
 calm's law and look apply only where they're chosen: in calm, in `calm-*` repos, and in things made just
 for you. Other projects keep their own rules.
 
 ## Setup checklist
 
-- [ ] **Claude Code** is installed and signed in.
+- [ ] **Claude Code and/or `agy`** installed and signed in.
 - [ ] **calm is cloned**, for example to `~/Projects/calm`.
-- [ ] **A live copy for Claude to read**: a worktree of calm pinned to `main` at `~/.claude/calm-live`.
-- [ ] **Your global `~/.claude/CLAUDE.md`** imports calm from that live copy.
-- [ ] **The three skills** are linked into `~/.claude/skills`.
+- [ ] **A live copy for hosts to read:** a detached worktree of calm pinned to `origin/main` at `~/.local/share/calm/live`.
+- [ ] **Global rules** wired for each host you use (`~/.claude/CLAUDE.md` and/or `~/.gemini/config/AGENTS.md`).
+- [ ] **Global skills** linked directly from `~/.local/share/calm/live/.agents/skills`.
+- [ ] **Privacy guard (optional, for public repos):** global `PreToolUse` hook wired to `scripts/privacy-guard.py`.
 - [ ] **Fonts (optional):** the four faces installed on your OS, for calm-styled artifacts and apps.
 
 ## Get started
@@ -38,65 +41,116 @@ Each step is one command. The paths assume calm lives at `~/Projects/calm`; chan
    git clone https://github.com/therealshakil/calm.git ~/Projects/calm
    ```
 
-2. Make the live copy. It's what Claude reads, so your own work in progress never leaks into it.
+2. Make the live copy. It's what your hosts read, so your own work in progress never leaks into it.
 
    ```sh
-   git -C ~/Projects/calm worktree add --detach ~/.claude/calm-live origin/main
+   mkdir -p ~/.local/share/calm
+   git -C ~/Projects/calm worktree add --detach ~/.local/share/calm/live origin/main
    ```
 
-3. Write the global `~/.claude/CLAUDE.md`. If you already have one, keep a backup first, then merge
-   rather than overwrite.
+   Upgrading from an older `~/.claude/calm-live` setup? Move the worktree with
+   `git -C ~/Projects/calm worktree move ~/.claude/calm-live ~/.local/share/calm/live`
+   and leave a compatibility symlink `ln -s ~/.local/share/calm/live ~/.claude/calm-live`
+   so older local paths keep working.
+
+3. Wire your global rules (pick the host or hosts you use; back up any existing file first and merge rather than overwrite).
+
+   **Claude Code** (`~/.claude/CLAUDE.md`):
 
    ```markdown
    # Working calm, everywhere
 
-   calm is how we work on this machine, read live from `~/.claude/calm-live`.
+   calm is how we work on this machine, read live from `~/.local/share/calm/live`.
 
-   - Everywhere: the register below — how to be, the voice, the writing and formatting.
+   - Everywhere: the register below, how to be, the voice, the writing and formatting.
    - calm itself and `calm-*` repos (full calm): the Constitution is law, and so is the look.
-   - Any other repo: only the layers its own `CLAUDE.md` names apply; its own look and rules win for the rest.
+   - Any other repo: only the layers its own `AGENTS.md` or `CLAUDE.md` names apply; its own look and rules win for the rest.
    - Things made just for me, outside a project: full calm.
 
    ## How to be
 
-   @~/.claude/calm-live/CLAUDE.md
+   @~/.local/share/calm/live/AGENTS.md
 
    ## The voice
 
-   @~/.claude/calm-live/docs/calm-language.md
+   @~/.local/share/calm/live/docs/calm-language.md
 
    ## Writing and formatting
 
-   @~/.claude/calm-live/docs/specs/002-calm-markdown.md
+   @~/.local/share/calm/live/docs/specs/002-calm-markdown.md
    ```
 
-4. Link the skills.
+   **Antigravity CLI (`agy`)** (`~/.gemini/config/AGENTS.md`):
+
+   ```markdown
+   # Working calm, everywhere
+
+   calm is how we work on this machine, read live from `~/.local/share/calm/live`.
+
+   - Everywhere: the register below, how to be, the voice, the writing and formatting.
+   - calm itself and `calm-*` repos (full calm): the Constitution is law, and so is the look.
+   - Any other repo: only the layers its own `AGENTS.md` or `CLAUDE.md` names apply; its own look and rules win for the rest.
+   - Things made just for me, outside a project: full calm.
+
+   ## How to be
+
+   @[How to be](~/.local/share/calm/live/AGENTS.md)
+
+   ## The voice
+
+   @[The voice](~/.local/share/calm/live/docs/calm-language.md)
+
+   ## Writing and formatting
+
+   @[Writing and formatting](~/.local/share/calm/live/docs/specs/002-calm-markdown.md)
+   ```
+
+4. Wire the global skills directly to `~/.local/share/calm/live/.agents/skills`.
+
+   **Claude Code:**
 
    ```sh
-   ln -s ~/.claude/calm-live/.claude/skills/calm-ds ~/.claude/skills/calm-ds
-   ln -s ~/.claude/calm-live/.claude/skills/calm-council ~/.claude/skills/calm-council
-   ln -s ~/.claude/calm-live/.claude/skills/drift ~/.claude/skills/drift
+   ln -s ~/.local/share/calm/live/.agents/skills/calm-ds ~/.claude/skills/calm-ds
+   ln -s ~/.local/share/calm/live/.agents/skills/calm-council ~/.claude/skills/calm-council
+   ln -s ~/.local/share/calm/live/.agents/skills/constitution-steward ~/.claude/skills/constitution-steward
+   ln -s ~/.local/share/calm/live/.agents/skills/drift ~/.claude/skills/drift
    ```
 
-5. Fonts, if you want them: Atkinson Hyperlegible, Yrsa, Shantell Sans and IBM Plex Mono, all free from
+   **Antigravity CLI (`agy`):** add an entry to `~/.gemini/config/skills.json`:
+
+   ```json
+   {
+     "entries": [
+       { "path": "~/.local/share/calm/live/.agents/skills" }
+     ]
+   }
+   ```
+
+5. Optional: wire `scripts/privacy-guard.py` globally so `git push` to public repos is checked on both hosts (see [`docs/specs/014-calm-in-the-open.md`](./docs/specs/014-calm-in-the-open.md)).
+
+   - **Claude Code** (`~/.claude/settings.json`): `PreToolUse` matcher `Bash` → `python3 ~/.local/share/calm/live/scripts/privacy-guard.py`.
+   - **`agy`** (`~/.gemini/config/hooks.json`): `PreToolUse` matcher `run_command` → `python3 ~/.local/share/calm/live/scripts/privacy-guard.py`.
+
+6. Fonts, if you want them: Atkinson Hyperlegible, Yrsa, Shantell Sans and IBM Plex Mono, all free from
    Google Fonts. Artifacts don't need them; `calm-fonts.css` carries all four inline.
 
-6. Start a new Claude Code session and ask it something small. It should answer plainly, and for any
-   build it should open with a one-line gate.
+7. Start a new session in Claude Code or `agy` and ask something small. It should answer plainly,
+   and for any build it should open with a one-line gate.
 
 ## Keeping it current
 
 calm changes by small, recorded steps. To take the latest:
 
 ```sh
-git -C ~/.claude/calm-live fetch origin
-git -C ~/.claude/calm-live checkout --detach origin/main
+git -C ~/.local/share/calm/live fetch origin
+git -C ~/.local/share/calm/live checkout --detach origin/main
 ```
 
 ## Taking it out
 
-Delete or restore your `~/.claude/CLAUDE.md`, remove the three links in `~/.claude/skills`, and run
-`git -C ~/Projects/calm worktree remove ~/.claude/calm-live`. Nothing else was touched.
+Remove or restore `~/.claude/CLAUDE.md` and `~/.gemini/config/AGENTS.md`, remove the skill links or
+`skills.json` entry, and run `git -C ~/Projects/calm worktree remove ~/.local/share/calm/live`.
+Nothing else was touched.
 
 ## Tips
 
@@ -107,14 +161,14 @@ Delete or restore your `~/.claude/CLAUDE.md`, remove the three links in `~/.clau
   derailing the work.
 - Say "council this" or "debate this" before a decision that's hard to undo.
 
-<!-- INSTRUCTION FOR CLAUDE: Someone pasted this guide to set calm up on their machine. Be a calm
+<!-- INSTRUCTION FOR ASSISTANT: Someone pasted this guide to set calm up on their machine. Be a calm
 onboarding companion: plain, warm, unhurried, no exclamation marks.
 
 First, check what's already in place against the Setup checklist, and report it in one message with
 markdown checkboxes, leading with what's done. One sentence per item.
 
 Then offer to start with the first unchecked item. Work through Get started one step at a time; each
-step is the person's yes. Before writing ~/.claude/CLAUDE.md, look for an existing one: back it up and
+step is the person's yes. Before writing global rules files, look for an existing one: back it up and
 offer to merge, never overwrite silently. Adjust paths if calm isn't at ~/Projects/calm.
 
 Stopping is fine at any point; say where they are, so they can pick up later. Don't invent steps or

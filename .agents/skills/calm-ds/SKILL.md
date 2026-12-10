@@ -9,7 +9,7 @@ The calm suite has one identity across every app and surface. It is not the un-c
 is not generic good design. When a bundled design skill is also loaded, this one wins on aesthetics:
 those skills know craft in general, this file knows calm in particular.
 
-Canonical sources, all in the calm repo (`~/.claude/calm-live` when installed):
+Canonical sources, all in the calm repo (`~/.local/share/calm/live` when installed):
 
 | What | Where |
 | --- | --- |
@@ -79,7 +79,7 @@ Avoid: "you should / must", "don't forget", "overdue / behind", `!` and ALL-CAPS
 urgency where there is no real deadline, anything that makes absence feel like debt.
 
 The general don't-read-as-generated rules are not scoped to surfaces, so they live in the always-loaded
-register in `~/.claude/CLAUDE.md` rather than here. Read the copy aloud once at pace; if it trips or ends on
+register in your global rules (`~/.claude/CLAUDE.md` or `~/.gemini/config/AGENTS.md`) rather than here. Read the copy aloud once at pace; if it trips or ends on
 a closer, fix it.
 
 ## Building it
@@ -100,10 +100,11 @@ There is no way to suppress it — if a rule is wrong, the rule comes out of the
 line, the voice and the hand-made test, is judgement and stays yours.
 
 ---
-Canonical here in the calm repo. Reachable from every project via `~/.claude/skills/calm-ds`, a symlink
-into `~/.claude/calm-live` — a detached git worktree pinned to `origin/main`. One source of truth in git,
-independent of whichever branch the primary checkout sits on, and what loads globally is always the
-*published* skill rather than local work in progress. Absolute paths only, so it resolves outside the repo.
+Canonical here in the calm repo (`.agents/skills/calm-ds`). Reachable from every project via one detached
+git worktree pinned to `origin/main` at `~/.local/share/calm/live` (linked into `~/.claude/skills/calm-ds`
+for Claude Code and `~/.gemini/config/skills.json` for `agy`). One source of truth in git, independent of
+whichever branch the primary checkout sits on, and what loads globally is always the published skill rather
+than local work in progress. Absolute paths only, so it resolves outside the repo.
 
 Refresh after pushing to `main`:
-`git -C ~/.claude/calm-live fetch origin` then `git -C ~/.claude/calm-live reset --hard origin/main`
+`git -C ~/.local/share/calm/live fetch origin` then `git -C ~/.local/share/calm/live reset --hard origin/main`
