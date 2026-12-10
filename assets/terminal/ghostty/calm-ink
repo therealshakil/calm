@@ -1,4 +1,5 @@
 # calm-ink (dark) — calm suite identity (brighter ND/CLI palette)
+adjust-cell-height = 12%
 background = #1B1814
 foreground = #ECE6D8
 cursor-color = #EDB489
