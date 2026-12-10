@@ -204,6 +204,41 @@ class TestFallbacksAndDegradation(unittest.TestCase):
         self.assertFalse(plan["cross_family"])
         self.assertEqual(plan["label"], "single-family, framing diversity only")
 
+    def test_plan_from_claude_prefers_gemini_over_agy_partner_claude_and_labels_honestly(self):
+        cfg = {
+            "allow_cross_host": ["claude", "agy"],
+            "allow_vendors": ["anthropic", "google"],
+            "allow_families": ["claude", "gemini"],
+            "prefer_families": ["claude", "gemini"],
+            "timeout_seconds": 90,
+            "overrides": {},
+        }
+        discovered = seat.parse_agy_models(SAMPLE_AGY_MODELS)
+        plan = seat.plan_seating(cfg, "claude", discovered_agy=discovered)
+        self.assertTrue(plan["cross_family"])
+        self.assertEqual(plan["families"], ["claude", "gemini"])
+        bridged = [s for s in plan["seats"] if s["host"] == "agy"]
+        self.assertTrue(all(s["family"] == "gemini" for s in bridged))
+
+        # If only claude family is allowed on agy, label must stay single-family honestly
+        cfg_same = dict(cfg, allow_families=["claude"])
+        plan_same = seat.plan_seating(cfg_same, "claude", discovered_agy=discovered)
+        self.assertFalse(plan_same["cross_family"])
+        self.assertEqual(plan_same["label"], "single-family, framing diversity only")
+
+    def test_unknown_partner_model_in_agy_fails_closed(self):
+        cfg = {
+            "allow_cross_host": ["agy"],
+            "allow_vendors": ["google"],
+            "allow_families": ["gemini"],
+            "prefer_families": [],
+            "timeout_seconds": 90,
+            "overrides": {},
+        }
+        ok, reason = seat.check_opt_in(cfg, "agy", "acme-partner-9-high")
+        self.assertFalse(ok)
+        self.assertIn("unknown", reason)
+
 
 if __name__ == "__main__":
     unittest.main()

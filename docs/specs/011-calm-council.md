@@ -65,7 +65,7 @@ For a one-way-door decision, convene a panel and synthesise:
   via the host's native subagent tool by default, or via opted-in local cross-host CLIs (`claude` / `agy`)
   enabled once in `~/.config/calm/council.json` per host and vendor — no third-party aggregators, no paid
   multi-vendor APIs, no telemetry (Article X). Every synthesis names the hosts, models, and families that ran.
-- **No cheerleading, no yes-closers.** State what's true, then stop (`CLAUDE.md`).
+- **No cheerleading, no yes-closers.** State what's true, then stop (`AGENTS.md`).
 
 ## Not this (non-goals)
 
@@ -82,7 +82,7 @@ For a one-way-door decision, convene a panel and synthesise:
 - **Not for two-way doors.** Reversible calls just get made; spending a panel on them is more surface,
   not less (Article I, VIII).
 - **Not a communication style.** Governs a decision procedure, not the register; voice stays in
-  [`CLAUDE.md`](../../CLAUDE.md).
+  [`AGENTS.md`](../../AGENTS.md).
 
 ## Requirements
 
@@ -109,11 +109,11 @@ For a one-way-door decision, convene a panel and synthesise:
 ## How it's inherited
 
 Suite-wide, inherited by reference like the other convention specs. The skill is canonical at
-[`.claude/skills/calm-council/SKILL.md`](../../.claude/skills/calm-council/SKILL.md) and symlinked into
-`~/.claude/skills/calm-council` for cross-project reach — **one source of truth**, no divergent copies.
-Wiring (to add on lock): a pointer from calm's [`CLAUDE.md`](../../CLAUDE.md) (*How we work*), the specs
-[`README.md`](./README.md) index entry, and the adoption-kit reference so a new sibling carries the
-council too.
+[`.agents/skills/calm-council/SKILL.md`](../../.agents/skills/calm-council/SKILL.md) (bridged via
+`.claude/skills`) and reached globally from `~/.local/share/calm/live/.agents/skills` — **one source of
+truth**, no divergent copies. Wiring: a pointer from calm's [`AGENTS.md`](../../AGENTS.md) (*How we work*),
+the specs [`README.md`](./README.md) index entry, and the adoption-kit reference so a new sibling carries
+the council too.
 
 ## Decided / open
 

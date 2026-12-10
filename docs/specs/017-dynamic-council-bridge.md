@@ -154,13 +154,13 @@ all other Spec 011 guardrails (advisory only, no false certainty, anonymised cro
    ```
    When absent, `allow_cross_host`, `allow_vendors`, and `allow_families` default to `[]` (current host and current family only).
    A partner-hosted model (such as `claude-*` inside `agy`) requires both the host (`agy`) and both involved vendors (`google` for routing, `anthropic` for the model) to be listed before it is eligible.
-3. **Bridge helper (`.agents/skills/calm-council/scripts/seat.py`).** Stdlib Python (~80–120 lines):
-   - Reads `~/.config/calm/council.json` if present; refuses any un-opted host with a plain message.
-   - Parses `agy models` two-column output (skipping spinner lines, grouping by family prefix `gemini-` vs `claude-` and effort suffix) only when `agy` is opted in and no explicit ID is pinned.
+3. **Bridge helper (`.agents/skills/calm-council/scripts/seat.py`).** Stdlib Python (~320 lines):
+   - Reads `~/.config/calm/council.json` if present; refuses any un-opted host, vendor, or family with a plain message (unknown partner models fail closed).
+   - Parses `agy models` two-column output (skipping spinner lines, grouping strictly by family prefix `gemini-` vs `claude-` and effort suffix `-xhigh`/`-high`/`-medium`/`-low`, with no codename hard-coding) only when `agy` is opted in and no explicit ID is pinned.
    - Dispatches Round 1 and Round 2 prompts via `subprocess.run` (no shell, list args, per-seat timeout)
      using the verified flags in R6.
    - Returns clean JSON to the Chair: `{seat, host, model, family, status, text, fallback}`.
-4. **Routing note in docs.** Record plainly in `SKILL.md` (and a short note in `references/`)
+4. **Routing note in docs.** Record plainly in `SKILL.md`
    that Claude models served through `agy` route via Google's infrastructure
    (subject to the account's Google consumer vs Workspace/Enterprise telemetry terms),
    whereas `claude -p` routes directly to Anthropic.
@@ -182,7 +182,7 @@ Fill and run only after lock. Smallest increments first.
 - [x] Amend `docs/specs/011-calm-council.md` directly at lines 6, 21–22, 38–39, 62–64, 69–72, 83–84 (R1), 93–94 (R6), 110–113 (*Decided / open*), and 124–127 (Check) to align with Spec 017 (R1, R2, R3, R4, R10).
 - [x] Write `.agents/skills/calm-council/scripts/seat.py` (stdlib only): private config loader, off-by-default host/vendor guard,
       `agy models` parser, `-p` dispatch for `claude` (with `--tools ""`) and `agy` (with `--sandbox` in an empty temp `cwd`), quota/timeout fallback (R4, R6, R7, R8, R9, R10).
-- [x] Add stdlib unit tests (`test_seat.py`, 11/11 passing) for config defaults (off by default), `agy models` parsing,
+- [x] Add stdlib unit tests (`test_seat.py`, 13/13 passing) for config defaults (off by default), fail-closed unknown partner models, cross-family seating plan honesty, `agy models` parsing,
       HTTP 429 fallback, vanished-model fallback, and timeout degradation (R4, R7, R8, R9).
 - [x] Run one live cross-family council smoke test (`seat.py` → `claude-haiku-5-5` and `seat.py` → `gemini-4-neon-low`),
       confirming zero workspace files touched (R5, R6, R11).
