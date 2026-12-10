@@ -23,8 +23,8 @@ The four-line Check, run by someone who didn't write the work. Governed by
 ## How
 
 1. Name the target in one line: a spec path, a branch (diff against `main`), or a proposed tool or dep.
-2. Spawn **one** subagent with the Agent tool (R2). Never review in the context that wrote the work.
-   Pick a model different from the one running this session (Opus session → `sonnet` or `fable`).
+2. Spawn **one** subagent in a fresh independent context (R2). Never review in the context that wrote the work.
+   Pick a model different from the one running this session where the host allows it.
 3. Give it: the target, `CONSTITUTION.md`, and the Budgets of any app the target touches
    (`apps/<app>/...`). Tell it to read them itself; don't summarise them for it. Include this brief:
 
@@ -37,7 +37,7 @@ The four-line Check, run by someone who didn't write the work. Governed by
    > slippage included; a hunch with no line isn't a finding. Breakages first. At most a handful; merge
    > duplicates. If nothing is found, reply only "Holds to the Constitution." If you can't read the target
    > or the Constitution, say which in one line and stop; never report clean by default. Don't edit
-   > anything. Bash hygiene: one op per command, literal absolute paths, `git -C`, no `cd`, chaining,
+   > anything. Shell hygiene: one op per command, literal absolute paths, `git -C`, no `cd`, chaining,
    > substitution or `$var`.
 
 4. Relay the report verbatim. Don't pad a clean result, soften a breakage into a slippage, or add findings

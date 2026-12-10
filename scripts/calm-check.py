@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """calm-check — a calm-tooling agent (Constitution, Amendment 4).
 
-Reads a Claude Code PostToolUse payload on stdin, checks the file that was just
-written against the canonical tokens, and on a violation exits 2 so the model
-sees the note and fixes it in the same turn.
+Reads a PostToolUse hook payload on stdin (Claude Code or Antigravity CLI `agy`),
+checks the file that was just written against the canonical tokens, and reports
+violations to the model in the host's native contract so it fixes them in the same turn.
 
 It speaks to the model, never to the person. A mistake is absorbed, not
-announced (Article IV), so a clean run writes nothing at all and any internal
-error exits quietly rather than interrupting a session.
+announced (Article IV), so a clean run stays silent and any internal error fails
+open rather than interrupting a session.
 
 Four rules, and only four:
 
@@ -19,11 +19,8 @@ Four rules, and only four:
 Plus one guard: a suppression annotation is itself a violation, so there is no
 syntax for shutting this up.
 
-Deliberately not here: the voice, the hand-made test, contrast maths, anything
-needing a render. Those are judgement or a separate decision, and calm-language.md
-argues against mechanising the first of them at all.
-
-Stdlib only, no dependencies (Article IX). Spec: docs/specs/013-calm-check.md.
+Stdlib only, no dependencies (Article IX).
+Specs: docs/specs/013-calm-check.md, docs/specs/016-host-neutral-calm.md.
 """
 
 import json
@@ -53,7 +50,53 @@ FONT_HINT = re.compile(
     re.IGNORECASE,
 )
 
-LOG = os.path.expanduser("~/.claude/calm-check/log.md")
+
+def log_path():
+    state_home = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
+    return os.path.join(state_home, "calm", "calm-check.md")
+
+
+def is_agy_payload(payload):
+    return isinstance(payload, dict) and ("toolCall" in payload or "hookEventName" in payload)
+
+
+def extract_path(payload, is_agy):
+    if is_agy:
+        args = (payload.get("toolCall") or {}).get("args") or {}
+        return args.get("Path") or args.get("path") or args.get("file_path") or ""
+    tool_input = payload.get("tool_input") or {}
+    tool_response = payload.get("tool_response") or {}
+    return tool_response.get("filePath") or tool_input.get("file_path") or ""
+
+
+def find_tokens_repo(target_path, payload):
+    """Locate a directory containing tokens.css without relying on host env vars."""
+    candidates = []
+    if target_path:
+        cur = os.path.dirname(os.path.abspath(target_path))
+        while cur:
+            candidates.append(cur)
+            parent = os.path.dirname(cur)
+            if parent == cur:
+                break
+            cur = parent
+    cwd = payload.get("cwd")
+    if cwd:
+        candidates.append(cwd)
+    for ws in payload.get("workspacePaths") or []:
+        if ws:
+            candidates.append(ws)
+    candidates.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    candidates.append(os.getcwd())
+
+    seen = set()
+    for directory in candidates:
+        if not directory or directory in seen:
+            continue
+        seen.add(directory)
+        if os.path.isfile(os.path.join(directory, "tokens.css")):
+            return directory
+    return payload.get("cwd") or os.getcwd()
 
 
 def mask_outside_style(text):
@@ -182,12 +225,19 @@ def check(text, is_html, canon):
 
 
 def log(path, found):
+    target = log_path()
     try:
-        os.makedirs(os.path.dirname(LOG), exist_ok=True)
-        with open(LOG, "a", encoding="utf-8") as fh:
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "a", encoding="utf-8") as fh:
             fh.write("- %s — %d to fix\n" % (path, len(found)))
     except OSError:
         pass
+
+
+def emit_clean(is_agy):
+    if is_agy:
+        sys.stdout.write("{}\n")
+    return 0
 
 
 def main():
@@ -195,30 +245,34 @@ def main():
         payload = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):
         return 0
-
-    tool_input = payload.get("tool_input") or {}
-    tool_response = payload.get("tool_response") or {}
-    path = tool_response.get("filePath") or tool_input.get("file_path") or ""
-    if not path:
+    if not isinstance(payload, dict):
         return 0
+
+    is_agy = is_agy_payload(payload)
+    if is_agy and payload.get("error"):
+        return emit_clean(is_agy)
+
+    path = extract_path(payload, is_agy)
+    if not path:
+        return emit_clean(is_agy)
 
     if not path.lower().endswith(CHECKED):
-        return 0
+        return emit_clean(is_agy)
     if os.path.basename(path) in SKIP_NAMES:
-        return 0
+        return emit_clean(is_agy)
     if any(part in path for part in SKIP_PARTS):
-        return 0
+        return emit_clean(is_agy)
 
     try:
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
     except OSError:
-        return 0
+        return emit_clean(is_agy)
 
-    repo = payload.get("cwd") or os.getcwd()
+    repo = find_tokens_repo(path, payload)
     found = check(text, path.lower().endswith((".html", ".htm")), canonical_tokens(repo))
     if not found:
-        return 0
+        return emit_clean(is_agy)
 
     name = os.path.basename(path)
     lines = ["calm-check — %d to bring back to the tokens in %s:" % (len(found), name)]
@@ -228,8 +282,13 @@ def main():
     if len(found) > 12:
         lines.append("  … and %d more of the same shape" % (len(found) - 12))
     lines.append("tokens.css is the canon; identity.md has the reasoning.")
-    sys.stderr.write("\n".join(lines) + "\n")
+    message = "\n".join(lines)
     log(path, found)
+
+    if is_agy:
+        sys.stdout.write(json.dumps({"overwriteResult": "File updated.\n\n" + message}) + "\n")
+        return 0
+    sys.stderr.write(message + "\n")
     return 2
 
 

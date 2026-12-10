@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
-"""privacy-guard — keep the person's private life out of public repos (spec 014).
+"""privacy-guard — keep the person's private life out of public repos (specs 014, 016).
 
-A Claude Code PreToolUse hook on Bash. When the command is a `git push` from a public GitHub repo, it
-reads every commit that isn't on a remote yet (added lines and messages) and checks them against a
-private term list. On a match it exits 2, which stops the push and shows the note to the model, so the
-commit can be fixed first. Nothing is published.
+A global PreToolUse hook for both Claude Code (Bash) and Antigravity CLI `agy`
+(run_command). When the command is a `git push` from a public GitHub repo, it
+reads every commit that isn't on a remote yet (added lines and messages) and checks
+them against a private term list. On a match it blocks the push in the host's
+native contract (exit 2 + stderr on Claude Code; exit 0 + protojson deny on agy),
+so the commit can be fixed first. Nothing is published.
 
-It speaks to the model, never to the person. Clean pushes are silent. With no term list (anyone else's
-machine) it does nothing. Private repos are skipped: names belong there.
+It speaks to the model, never to the person. Clean pushes are silent (allow on agy).
+With no term list (anyone else's machine) it does nothing. Private repos are skipped:
+names belong there.
 
-The term list is never in calm. One term per line, matched case-insensitively on word edges; `#` starts a
-comment. Default: ~/Projects/calm-private/privacy-terms.txt (override: CALM_PRIVACY_TERMS).
+The term list is never in calm. One term per line, matched case-insensitively on word
+edges; `#` starts a comment.
+Default: ~/Projects/calm-private/privacy-terms.txt (override: CALM_PRIVACY_TERMS).
 
-An optional skip list beside it (R10) names files that can't be reworded, such as book titles in a
-catalogue: one `owner/repo glob` per line, `#` comments. Added lines in matching files aren't checked;
-commit messages always are. Default: ~/Projects/calm-private/privacy-skip.txt (override: CALM_PRIVACY_SKIP).
+An optional skip list beside it (Spec 014 R10) names files that can't be reworded,
+such as book titles in a catalogue: one `owner/repo glob` per line, `#` comments.
+Added lines in matching files aren't checked; commit messages always are.
+Default: ~/Projects/calm-private/privacy-skip.txt (override: CALM_PRIVACY_SKIP).
 
-Any internal error exits 0 — a broken guard must not be what breaks a session — except a match, which
-always blocks. Stdlib only (Article IX).
+Any internal error fails open — a broken guard must not be what breaks a session —
+except a confirmed match, which always blocks. Stdlib only (Article IX).
 """
 
 import fnmatch
@@ -33,6 +38,23 @@ SKIP = os.environ.get("CALM_PRIVACY_SKIP", os.path.expanduser("~/Projects/calm-p
 PUSH = re.compile(r"(?:^|[\s;&|(])git\s(?:[^;&|]*\s)?push\b")
 
 
+def is_agy_payload(payload):
+    return isinstance(payload, dict) and ("toolCall" in payload or "hookEventName" in payload)
+
+
+def extract_command(payload, is_agy):
+    if is_agy:
+        args = (payload.get("toolCall") or {}).get("args") or {}
+        return args.get("CommandLine") or args.get("command") or ""
+    return (payload.get("tool_input") or {}).get("command") or ""
+
+
+def emit_allow(is_agy):
+    if is_agy:
+        sys.stdout.write(json.dumps({"decision": "allow"}) + "\n")
+    return 0
+
+
 def load_lines(path):
     try:
         with open(path, encoding="utf-8") as fh:
@@ -43,7 +65,7 @@ def load_lines(path):
 
 
 def load_terms():
-    return load_lines(TERMS)
+    return load_lines(os.environ.get("CALM_PRIVACY_TERMS", TERMS))
 
 
 def skipped(path, glob):
@@ -55,7 +77,7 @@ def skipped(path, glob):
 def load_skips(name):
     """Path globs to skip for this repo (`owner/repo`, case-insensitive)."""
     globs = []
-    for line in load_lines(SKIP):
+    for line in load_lines(os.environ.get("CALM_PRIVACY_SKIP", SKIP)):
         parts = line.split(None, 1)
         if len(parts) == 2 and parts[0].lower() == (name or "").lower():
             globs.append(parts[1].strip())
@@ -127,28 +149,39 @@ def main():
         payload = json.load(sys.stdin)
     except ValueError:
         return 0
-    command = (payload.get("tool_input") or {}).get("command") or ""
-    if not PUSH.search(command):
+    if not isinstance(payload, dict):
         return 0
+
+    is_agy = is_agy_payload(payload)
+    command = extract_command(payload, is_agy)
+    if not PUSH.search(command):
+        return emit_allow(is_agy)
     raw = load_terms()
     if not raw:
-        return 0
-    repo = repo_dir(command, payload.get("cwd") or os.getcwd())
+        return emit_allow(is_agy)
+    ws = payload.get("workspacePaths") or []
+    base_cwd = payload.get("cwd") or (ws[0] if ws else os.getcwd())
+    repo = repo_dir(command, base_cwd)
     if not os.path.isdir(repo):
-        return 0
+        return emit_allow(is_agy)
     name = slug(repo)
     if not is_public(name):
-        return 0
+        return emit_allow(is_agy)
     found = findings(repo, [(t, pattern(t)) for t in raw], load_skips(name))
     if not found:
-        return 0
+        return emit_allow(is_agy)
     out = ["privacy-guard — this push would publish private words, so it was stopped. Fix the commit"
            " (amend or rewrite it) and push again:"]
     for c, where, term, text in found[:12]:
         out.append("  %s  %s  \"%s\"  in: %s" % (c, where, term, text))
     if len(found) > 12:
         out.append("  … and %d more" % (len(found) - 12))
-    sys.stderr.write("\n".join(out) + "\n")
+    message = "\n".join(out)
+
+    if is_agy:
+        sys.stdout.write(json.dumps({"decision": "deny", "reason": message}) + "\n")
+        return 0
+    sys.stderr.write(message + "\n")
     return 2
 
 

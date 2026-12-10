@@ -62,11 +62,11 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
 - **Host-neutral calm** → [`./016-host-neutral-calm.md`](./016-host-neutral-calm.md) — canonical rules in
   `AGENTS.md` + one-line `@AGENTS.md` pointer in `CLAUDE.md`, canonical skills in `.agents/skills/` with a
   committed `.claude/skills` symlink, host-neutral global worktree, and shared stdlib hooks for both Claude
-  Code and `agy` (suite-wide). *Draft — to lock.*
+  Code and `agy` (suite-wide). *Locked (co-authored); built.*
 - **Dynamic council seating and cross-host bridge** → [`./017-dynamic-council-bridge.md`](./017-dynamic-council-bridge.md)
   — amends `011-calm-council`: seats by role tier with zero hard-coded model names, strong models first and
   cross-family preferred, honest single-family label, one-time private opt-in, and a stdlib `-p` bridge
-  between Claude Code and `agy` (suite-wide). *Draft — to lock.*
+  between Claude Code and `agy` (suite-wide). *Locked (co-authored); built.*
 - **Margin** (app) → [`../../apps/margin/docs/specs/`](../../apps/margin/docs/specs/) — specs 001–005.
 
 ## Parked

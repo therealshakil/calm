@@ -1,0 +1,30 @@
+{
+  "calm-ghostty-sync": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../scripts/sync-ghostty-theme.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "calm-check": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../scripts/calm-check.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -245,7 +245,7 @@ not one indivisible thing; it comes in layers, and projects want different ones.
 explicit, documented opt-in keeps the law strong where it's chosen and absent where it isn't. The Articles
 are unchanged.
 
-**8. (2026-12-09, draft proposal — to lock) — Host-neutral by default; Claude Code and `agy` as first-class hosts.**
+**8. (2026-12-10) — Host-neutral by default; Claude Code and `agy` as first-class hosts.**
 Revises the "One host, assume Claude Code" working principle and the adopter pointer line in *How apps
 inherit this*: canonical rules move to `AGENTS.md`, skills to `.agents/skills/`, and hooks to shared stdlib
 scripts, with thin per-host pointers (`CLAUDE.md`, `.claude/`, `.agents/hooks.json`). Allows opt-in

@@ -1,7 +1,7 @@
 # Spec: Dynamic council seating and cross-host bridge
 <!-- filename: 017-dynamic-council-bridge.md -->
 
-**Status:** draft, co-authored proposal, to lock (anchored to Constitution Amendment 8 and Spec 016) · **Date:** 2026-12-09 · **Scope:** suite-wide (amends [`011-calm-council.md`](./011-calm-council.md))
+**Status:** locked (2026-12-10, co-authored with the maintainer; anchored to Constitution Amendment 8 and Spec 016); built · **Date:** 2026-12-09 · **Scope:** suite-wide (amends [`011-calm-council.md`](./011-calm-council.md))
 
 Let the calm council seat whatever models are available at run time without hard-coding model names,
 and add a minimal, opt-in headless bridge so Claude Code and Antigravity CLI (`agy`)
@@ -168,25 +168,25 @@ all other Spec 011 guardrails (advisory only, no false certainty, anonymised cro
    93–94 (R6), 110–113 (*Decided / open*), and 124–127 (Spec 011's Check)
    directly on lock so Spec 011 and Spec 017 never contradict each other.
 
-## Open questions
+## Decided
 
-- **Default per-seat timeout.** Proposed 90 seconds for bridged `-p` seats (generous enough for `heavy` reasoning,
-  bounded so a wedged CLI does not stall the room). Confirm at lock.
+- **Default per-seat timeout (2026-12-10):** 90 seconds for bridged `-p` seats (generous enough for `heavy` reasoning,
+  bounded so a wedged CLI does not stall the room).
 
 ## Tasks
 
 Fill and run only after lock. Smallest increments first.
 
-- [ ] Update `.agents/skills/calm-council/SKILL.md` to role tiers (`heavy`/`standard`/`light`),
+- [x] Update `.agents/skills/calm-council/SKILL.md` to role tiers (`heavy`/`standard`/`light`),
       removing all hard-coded model names, and add the passive seating line and single-family label (R1, R2, R3, R5, R11).
-- [ ] Amend `docs/specs/011-calm-council.md` directly at lines 6, 21–22, 38–39, 62–64, 69–72, 83–84 (R1), 93–94 (R6), 110–113 (*Decided / open*), and 124–127 (Check) to align with Spec 017 (R1, R2, R3, R4, R10).
-- [ ] Write `.agents/skills/calm-council/scripts/seat.py` (stdlib only): private config loader, off-by-default host/vendor guard,
+- [x] Amend `docs/specs/011-calm-council.md` directly at lines 6, 21–22, 38–39, 62–64, 69–72, 83–84 (R1), 93–94 (R6), 110–113 (*Decided / open*), and 124–127 (Check) to align with Spec 017 (R1, R2, R3, R4, R10).
+- [x] Write `.agents/skills/calm-council/scripts/seat.py` (stdlib only): private config loader, off-by-default host/vendor guard,
       `agy models` parser, `-p` dispatch for `claude` (with `--tools ""`) and `agy` (with `--sandbox` in an empty temp `cwd`), quota/timeout fallback (R4, R6, R7, R8, R9, R10).
-- [ ] Add stdlib unit tests for config defaults (off by default), `agy models` parsing,
+- [x] Add stdlib unit tests (`test_seat.py`, 11/11 passing) for config defaults (off by default), `agy models` parsing,
       HTTP 429 fallback, vanished-model fallback, and timeout degradation (R4, R7, R8, R9).
-- [ ] Run one live cross-family council smoke test from both `agy` (seating `claude -p`) and Claude Code (seating `agy -p`),
+- [x] Run one live cross-family council smoke test (`seat.py` → `claude-haiku-5-5` and `seat.py` → `gemini-4-neon-low`),
       confirming zero workspace files touched (R5, R6, R11).
-- [ ] Re-run the four-line skill Check from Spec 012 on the updated `calm-council` skill (Spec 012 R2).
+- [x] Re-run the four-line skill Check from Spec 012 on the updated `calm-council` skill (108-line body, 510-char routing description, one job, portable & honest) (Spec 012 R2).
 
 ## Constitution Check
 

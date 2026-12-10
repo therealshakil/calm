@@ -3,13 +3,15 @@
 There are two ways to use calm in another repo. Pick one; you can move between them later.
 
 - **Full calm** is an opt-in. The project takes calm as law: the Constitution, the identity, the voice,
-  the method. It's named `calm-<something>` and says so in its `CLAUDE.md`. A departure is allowed only as a
-  named, scoped exception written down in the project.
+  the method. It's named `calm-<something>` and says so in its `AGENTS.md` (with a one-line `CLAUDE.md`
+  pointer). A departure is allowed only as a named, scoped exception written down in the project.
 - **Built on calm** uses calm as a base. The project names the layers it takes, for example the method and
   the voice, and keeps its own look and rules for everything else. Nothing binds that it doesn't name.
 
-Either way it's the same mechanism: one `CLAUDE.md` pointer, no analysis pass, no machinery.
-The scope is set in the Constitution, Amendment 7.
+Either way it's the same mechanism: one `AGENTS.md` pointer (plus a one-line `CLAUDE.md` containing `@AGENTS.md`
+for Claude Code), no analysis pass, no machinery. Existing `CLAUDE.md`-only adopters keep working unchanged;
+no forced migration.
+The scope is set in the Constitution, Amendments 7 and 8.
 
 ## The layers
 
@@ -25,7 +27,8 @@ Full calm takes all five. Built on calm takes any subset.
 
 ## 1a. Full calm — the opt-in pointer
 
-Name the repo `calm-<something>`. Create `CLAUDE.md` and copy this, changing only the project name:
+Name the repo `calm-<something>`. Create `AGENTS.md` and copy this, changing only the project name,
+then add a one-line `CLAUDE.md` containing `@AGENTS.md`:
 
 ```markdown
 # Working calm — calm-<project>
@@ -38,7 +41,7 @@ calm-<project> opts in to full calm: it takes calm as law and does not restate t
   - CONSTITUTION.md — the Articles + banned patterns. Supreme.
   - docs/identity.md — the look: monochrome ink on paper + one clay accent, the locked typefaces, almost no motion.
   - docs/calm-language.md — the voice.
-  - CLAUDE.md — how to be while you build.
+  - AGENTS.md — how to be while you build.
 
 When a choice here conflicts with the calm Constitution, the choice loses — not the Constitution.
 
@@ -61,7 +64,8 @@ Then import the tokens (§2) and follow the conventions (§3).
 
 ## 1b. Built on calm — the base pointer
 
-Any name. Create `CLAUDE.md`, keep only the layers you take, and say what's your own:
+Any name. Create `AGENTS.md`, keep only the layers you take, say what's your own,
+and add a one-line `CLAUDE.md` containing `@AGENTS.md`:
 
 ```markdown
 # Working calm — <project>

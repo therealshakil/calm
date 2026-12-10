@@ -1,7 +1,7 @@
 # Spec: Host-neutral calm
 <!-- filename: 016-host-neutral-calm.md -->
 
-**Status:** draft, co-authored proposal, to lock (paired with Constitution Amendment 8) · **Date:** 2026-12-09 · **Scope:** suite-wide
+**Status:** locked (2026-12-10, co-authored with the maintainer; paired with Constitution Amendment 8); built (branch ready for merge) · **Date:** 2026-12-09 · **Scope:** suite-wide
 
 Move calm's canonical rules, skills, and hooks out of Claude-specific paths into host-neutral files,
 so calm runs the same under Claude Code and Antigravity CLI (`agy`),
@@ -161,14 +161,14 @@ Foundational suite surface, one-way door, so a full testable contract.
 
 Fill and run only after lock. Smallest increments first.
 
-- [ ] Ratify Constitution Amendment 8 in `CONSTITUTION.md` revising lines 155–160 and 269 (prerequisite for R1–R11).
-- [ ] Move `CLAUDE.md` to `AGENTS.md` (check < 24 KB) and write the one-line `@AGENTS.md` `CLAUDE.md` (R1).
-- [ ] Move `.claude/skills/` to `.agents/skills/`, commit the `.claude/skills -> ../.agents/skills` symlink, retire `.claude/warden/` and its `.gitignore` entry, and update skill bodies (`calm-ds`, `constitution-steward`) and footers to host-neutral paths and wording (R2, R3, R10).
-- [ ] Refactor `scripts/calm-check.py` for dual-host payload detection, XDG log path, and protojson/exit-2 output; add stdlib unit tests for both payloads, clean paths, and error fail-open (R4, R5, R8, R9, R11).
-- [ ] Refactor `scripts/privacy-guard.py` for dual-host `PreToolUse` (`Bash` / `run_command`) with protojson deny/allow output on `agy`; add stdlib unit tests for both hosts and wire in global host configs only (`~/.claude/settings.json` and `~/.gemini/config/hooks.json`) (R6, R9, R11).
-- [ ] Add `scripts/sync-ghostty-theme.py` and wire `calm-check.py` and `sync-ghostty-theme.py` in `.claude/settings.json` and `.agents/hooks.json` (R7, R9, R11).
-- [ ] Update `README.md`, `ADOPTING.md`, `ONBOARDING.md`, and `docs/specs/README.md` for host-neutral pointers and both hosts (R3, R10).
-- [ ] Live-test both Claude Code and `agy` on the repo: rules loaded, skills discovered, `calm-check.py` catching a hex literal, and `privacy-guard.py` blocking a test private term (R1, R2, R4, R5, R6).
+- [x] Ratify Constitution Amendment 8 in `CONSTITUTION.md` revising lines 155–160 and 269 (prerequisite for R1–R11).
+- [x] Move `CLAUDE.md` to `AGENTS.md` (check < 24 KB: 9,159 bytes) and write the one-line `@AGENTS.md` `CLAUDE.md` (R1).
+- [x] Move `.claude/skills/` to `.agents/skills/`, commit the `.claude/skills -> ../.agents/skills` symlink, retire `.claude/warden/` and its `.gitignore` entry, and update skill bodies (`calm-ds`, `constitution-steward`) and footers to host-neutral paths and wording (R2, R3, R10).
+- [x] Refactor `scripts/calm-check.py` for dual-host payload detection, XDG log path, and protojson/exit-2 output; add stdlib unit tests for both payloads, clean paths, and error fail-open (`scripts/tests/test_hooks.py`, 11/11 passing) (R4, R5, R8, R9, R11).
+- [ ] Refactor `scripts/privacy-guard.py` for dual-host `PreToolUse` (`Bash` / `run_command`) with protojson deny/allow output on `agy`; add stdlib unit tests for both hosts and wire in global host configs only (`~/.claude/settings.json` and `~/.gemini/config/hooks.json`) (R6, R9, R11). *(Script refactor and unit tests complete; machine-local global hook wiring runs after merge to `main`.)*
+- [x] Add `scripts/sync-ghostty-theme.py` and wire `calm-check.py` and `sync-ghostty-theme.py` in `.claude/settings.json` and `.agents/hooks.json` (R7, R9, R11).
+- [x] Update `README.md`, `ADOPTING.md`, `ONBOARDING.md`, and `docs/specs/README.md` for host-neutral pointers and both hosts (R3, R10).
+- [ ] Live-test both Claude Code and `agy` on the repo: rules loaded, skills discovered, `calm-check.py` catching a hex literal, and `privacy-guard.py` blocking a test private term (R1, R2, R4, R5, R6). *(Claude Code 2.1.340 rules/skills verified live + hook unit tests passing; live `agy` hook fire runs on a fresh session after merge.)*
 
 ## Constitution Check
 
