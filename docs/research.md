@@ -10,6 +10,13 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-10 · Prompt Warden retired
+
+**Q:** Under Spec 016 (thin `.claude/` pointers), should `.claude/warden/` stay Claude-only, move to `scripts/`, port to dual-host, or retire?
+**Found:** `.claude/warden/warden.py` (178 LOC, June 2026) is not installed in `~/.claude/settings.json`, has no local log, and is absent from `ONBOARDING.md`. On `agy`, sandboxed read-only commands already auto-run, unsandboxed approvals generalize by prefix, and `Stop` hooks are synchronous only (`hooks.md:486`), leaving no case for porting. In lived use, Claude Code's improved auto mode removed the read-only prompt friction the warden was built to ease. Five-seat council converged on retiring it.
+**Decided:** Retire `.claude/warden/` and its `.gitignore` entry as part of Spec 016; git history keeps it recoverable and historical mentions stay untouched. → `docs/specs/016-host-neutral-calm.md`.
+**Sources:** `.claude/warden/warden.py` · `ONBOARDING.md` · local `agy-customizations/docs/hooks.md:486` · live check of `~/.claude/settings.json` and maintainer lived-use confirmation (2026-12-10).
+
 ## 2026-12-09 · Host-neutral calm, AGENTS.md, skills and hooks across Claude Code and agy
 
 **Q:** How should calm drop its Claude Code dependency so canonical rules, skills, and hooks work the same across Claude Code and Antigravity CLI (`agy`)?

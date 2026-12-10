@@ -52,8 +52,9 @@ Foundational suite surface, one-way door, so a full testable contract.
   and `CLAUDE.md` shall be a one-line pointer containing `@AGENTS.md`.
 - **R2 (Ubiquitous).** Canonical suite skills shall live in `.agents/skills/<name>/SKILL.md`
   conforming to the `agentskills` open standard,
-  and `.claude/skills` shall be a committed relative symlink to `../.agents/skills`
-  so no skill is duplicated.
+  and `.claude/` shall hold thin host wiring only:
+  a committed relative symlink `.claude/skills` pointing to `../.agents/skills` and `.claude/settings.json`
+  (retiring the unwired `.claude/warden/` tool and its `.gitignore` entry; git history retains it).
 - **R3 (Ubiquitous).** Global skill reach shall come from one detached `origin/main` worktree
   at a host-neutral path (`~/.local/share/calm/live`),
   with `~/.claude/skills/<name>` symlinks and `~/.gemini/config/skills.json`
@@ -142,16 +143,19 @@ Foundational suite surface, one-way door, so a full testable contract.
    Add `scripts/sync-ghostty-theme.py` on the same host-detecting pattern.
    Wire `calm-check.py` and `sync-ghostty-theme.py` in project hooks (`.claude/settings.json` and `.agents/hooks.json`),
    and wire `privacy-guard.py` in global host configs only (`~/.claude/settings.json` and `~/.gemini/config/hooks.json`, per Spec 014) so it runs once per push across all repos without double-firing inside calm.
-6. **Adoption & docs.** Update `README.md`, `ADOPTING.md`, `ONBOARDING.md`, and `docs/specs/README.md`
+6. **Retire Prompt Warden.** Remove `.claude/warden/` and its `.gitignore` entry so `.claude/` holds thin wiring only;
+   git history preserves the script if ever needed again, and historical notes in `004-readme-standard.md`, `009-calm-sync.md`, and `research.md` remain untouched.
+7. **Adoption & docs.** Update `README.md`, `ADOPTING.md`, `ONBOARDING.md`, and `docs/specs/README.md`
    so new adopters and readers start on `AGENTS.md`, `.agents/skills/`, and both supported hosts.
 
-## Open questions
+## Decided / open
 
-- **Symlinkless checkouts (Windows).** calm currently targets Linux and macOS, where git symlinks work cleanly.
+- **Decided (2026-12-10, after council debate):** retire `.claude/warden/` and its `.gitignore` entry
+  (unwired locally, absent from `ONBOARDING.md`, redundant on `agy`, and no longer needed as Claude Code's auto mode improved;
+  [`research.md`](../research.md#2026-12-10--prompt-warden-retired)).
+- **Open: symlinkless checkouts (Windows).** calm currently targets Linux and macOS, where git symlinks work cleanly.
   If a Windows adopter ever needs a fallback, document a one-line manual copy note in `ADOPTING.md`
   rather than building a generator now.
-- **Warden (`.claude/warden/`).** Confirm at lock whether `.claude/warden/` stays Claude-only,
-  moves to `scripts/`, or is retired.
 
 ## Tasks
 
@@ -159,7 +163,7 @@ Fill and run only after lock. Smallest increments first.
 
 - [ ] Ratify Constitution Amendment 8 in `CONSTITUTION.md` revising lines 155–160 and 269 (prerequisite for R1–R11).
 - [ ] Move `CLAUDE.md` to `AGENTS.md` (check < 24 KB) and write the one-line `@AGENTS.md` `CLAUDE.md` (R1).
-- [ ] Move `.claude/skills/` to `.agents/skills/`, commit the `.claude/skills -> ../.agents/skills` symlink, and update skill bodies (`calm-ds`, `constitution-steward`) and footers to host-neutral paths and wording (R2, R3, R10).
+- [ ] Move `.claude/skills/` to `.agents/skills/`, commit the `.claude/skills -> ../.agents/skills` symlink, retire `.claude/warden/` and its `.gitignore` entry, and update skill bodies (`calm-ds`, `constitution-steward`) and footers to host-neutral paths and wording (R2, R3, R10).
 - [ ] Refactor `scripts/calm-check.py` for dual-host payload detection, XDG log path, and protojson/exit-2 output; add stdlib unit tests for both payloads, clean paths, and error fail-open (R4, R5, R8, R9, R11).
 - [ ] Refactor `scripts/privacy-guard.py` for dual-host `PreToolUse` (`Bash` / `run_command`) with protojson deny/allow output on `agy`; add stdlib unit tests for both hosts and wire in global host configs only (`~/.claude/settings.json` and `~/.gemini/config/hooks.json`) (R6, R9, R11).
 - [ ] Add `scripts/sync-ghostty-theme.py` and wire `calm-check.py` and `sync-ghostty-theme.py` in `.claude/settings.json` and `.agents/hooks.json` (R7, R9, R11).
@@ -176,7 +180,8 @@ Fill and run only after lock. Smallest increments first.
    Checked against all eleven Articles and Banned patterns.
    Hooks stay quiet when clean, speak to the model rather than the person, and fail open on internal error
    (except confirmed privacy-guard matches, which block).
-3. **Subtracts:** removes Claude Code as a hard dependency, removes the `jq` hook dependency,
-   and removes `~/.claude/` as a required state location while avoiding a skill-sync build step.
+3. **Subtracts:** removes Claude Code as a hard dependency, retires the unwired `.claude/warden/` tool,
+   removes the `jq` hook dependency, and removes `~/.claude/` as a required state location
+   while avoiding a skill-sync build step.
 4. **Calm:** quiet when clean, fails open without interrupting a session,
    and adds no recurring prompts or migration nag for existing adopters.
