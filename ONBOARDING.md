@@ -14,9 +14,9 @@ and you can stop after any step and pick up later.
   It classifies work before building, drafts specs for you to lock, and never rushes you.
 - **The voice and the writing style:** [`docs/calm-language.md`](./docs/calm-language.md) and
   [`docs/specs/002-calm-markdown.md`](./docs/specs/002-calm-markdown.md).
-- **Four skills:** `calm-ds` (the design system, for anything visual), `calm-council` (independent
+- **Five skills:** `calm-ds` (the design system, for anything visual), `calm-council` (independent
   advisors for a hard decision), `constitution-steward` (a second pair of eyes on the Check),
-  and `drift` (calm ASCII art).
+  `drift` (calm ASCII art), and `calm-sync` (on-demand link and copy sync for adopter repos).
 
 calm's law and look apply only where they're chosen: in calm, in `calm-*` repos, and in things made just
 for you. Other projects keep their own rules.
@@ -114,6 +114,7 @@ Each step is one command. The paths assume calm lives at `~/Projects/calm`; chan
    ln -s ~/.local/share/calm/live/.agents/skills/calm-council ~/.claude/skills/calm-council
    ln -s ~/.local/share/calm/live/.agents/skills/constitution-steward ~/.claude/skills/constitution-steward
    ln -s ~/.local/share/calm/live/.agents/skills/drift ~/.claude/skills/drift
+   ln -s ~/.local/share/calm/live/.agents/skills/calm-sync ~/.claude/skills/calm-sync
    ```
 
    **Antigravity CLI (`agy`):** add an entry to `~/.gemini/config/skills.json`:

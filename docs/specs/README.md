@@ -41,9 +41,10 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
 - **Downstream contributions** → [`./008-downstream-contributions.md`](./008-downstream-contributions.md) —
   author a calm-worthy pattern upstream mid-flow (in calm, the true source) and read it back live downstream
   (suite-wide). *Locked (co-authored).*
-- **calm-sync** (tooling) → [`./009-calm-sync.md`](./009-calm-sync.md) — on-demand skill that reconciles an
-  adopter against the upstream inherited-surface manifest (broken pointer links + stale copied files),
-  write-back-local + recommend-never-merge, silent when in step (suite-wide). *Draft — to lock.*
+- **calm-sync** (tooling) → [`./009-calm-sync.md`](./009-calm-sync.md) — on-demand host-neutral skill that
+  reconciles an adopter's existing links and copied files against `docs/inherited-surface.md`, read-only
+  `--dry-run` by default with confirmation before `--apply` to the working tree, silent when in step
+  (suite-wide). *Locked (co-authored); built.*
 - **Subtraction Ladder** → [`./010-subtraction-ladder.md`](./010-subtraction-ladder.md) — an ordered
   procedure for *not* writing code (necessity → reuse → stdlib/native → installed dep → minimal), with
   guardrails; operationalises Articles VIII/IX (suite-wide). *Locked (co-authored).*

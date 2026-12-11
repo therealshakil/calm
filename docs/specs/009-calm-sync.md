@@ -1,7 +1,7 @@
 # Spec — calm-sync (keep adopters in step)
 <!-- filename: 009-calm-sync.md — numbered per collection, in introduction order -->
 
-**Status:** draft (refreshed 2026-12-11, to lock) · **Date:** 2026-06-30, redrafted 2026-12-11 · **Scope:** suite-wide (tooling)
+**Status:** locked (2026-12-11, co-authored with the maintainer); built (branch ready for merge) · **Date:** 2026-06-30, redrafted 2026-12-11 · **Scope:** suite-wide (tooling)
 
 An on-demand, host-neutral skill that checks an adopter's existing inherited surface against upstream,
 reports what changed and why,
@@ -201,12 +201,12 @@ and R12 through R13 set upstream consistency and host parity.
 
 Fill and run only after lock. Smallest increments first.
 
-- [ ] Author `docs/inherited-surface.md` upstream (`path | role | note`) matching `ADOPTING.md` (R6).
-- [ ] Build `.agents/skills/calm-sync/scripts/sync.py` (stdlib + `git -C`): manifest parser, `--check-upstream` `ADOPTING.md` verifier (exempting `kit` self-paths), dirty-file guard, pointer link-drift detection via `git log --follow`, copy-drift detection with `calm-sync: ours` and upstream-history hand-edit guard, and `--dry-run` default with `--apply` working-tree write-back (R1, R2, R3, R4, R7, R8, R9, R11, R12, R13).
-- [ ] Add stdlib unit tests in `scripts/tests/test_calm_sync.py` covering renamed/moved/removed links, dirty pointer/copy guard, stale vs hand-edited vs `calm-sync: ours` copies, legacy `CLAUDE.md`-only pointers, unchosen layers, content-only non-events, `--dry-run` vs `--apply`, offline/missing upstream, and `--check-upstream` `ADOPTING.md` divergence (R1 through R13).
-- [ ] Author `.agents/skills/calm-sync/SKILL.md` passing the four-line skill Check (Spec 012) with `/calm-sync` + plain-word routing description, read-only default + confirmation before `--apply`, and calm "why" summary format (R4, R5, R10, R13).
-- [ ] Dry-run against real adopters in `CALMED.md` (both full-calm `calm-*` and built-on-calm repos) and verify zero unexpected writes (R4, R7, R8, R9).
-- [ ] Update `ONBOARDING.md` and `docs/specs/README.md` to list `calm-sync` and mark Spec 009 locked and built (R13).
+- [x] Author `docs/inherited-surface.md` upstream (`path | role | note`) matching `ADOPTING.md` (R6).
+- [x] Build `.agents/skills/calm-sync/scripts/sync.py` (stdlib + `git -C`): manifest parser, `--check-upstream` `ADOPTING.md` verifier (exempting `kit` self-paths), dirty-file guard, pointer link-drift detection via `git log --follow`, copy-drift detection with `calm-sync: ours` and upstream-history hand-edit guard, and `--dry-run` default with `--apply` working-tree write-back (R1, R2, R3, R4, R7, R8, R9, R11, R12, R13).
+- [x] Add stdlib unit tests in `scripts/tests/test_calm_sync.py` covering renamed/moved/removed links, dirty pointer/copy guard, stale vs hand-edited vs `calm-sync: ours` copies, legacy `CLAUDE.md`-only pointers, unchosen layers, content-only non-events, `--dry-run` vs `--apply`, offline/missing upstream, and `--check-upstream` `ADOPTING.md` divergence (`13/13` passing, `24/24` total suite) (R1 through R13).
+- [x] Author `.agents/skills/calm-sync/SKILL.md` passing the four-line skill Check (Spec 012) with `/calm-sync` + plain-word routing description, read-only default + confirmation before `--apply`, and calm "why" summary format (R4, R5, R10, R13).
+- [ ] Dry-run against real adopters in `CALMED.md` (both full-calm `calm-*` and built-on-calm repos) and verify zero unexpected writes (R4, R7, R8, R9). *(Pending live run against sibling repos after merge/global worktree refresh.)*
+- [x] Update `ONBOARDING.md` and `docs/specs/README.md` to list `calm-sync` and mark Spec 009 locked and built (R13).
 
 ## Constitution Check
 
