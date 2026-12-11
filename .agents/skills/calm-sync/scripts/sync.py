@@ -171,10 +171,10 @@ def check_upstream(upstream_dir):
 
 
 def get_dirty_files(adopter_dir):
-    """Return (is_repo, set_of_dirty_rel_paths) for tracked files in adopter_dir."""
+    """Return (is_repo, set_of_dirty_rel_paths) for modified or untracked files in adopter_dir."""
     if not is_git_repo(adopter_dir):
         return False, set()
-    rc, out, _ = run_git(adopter_dir, "status", "--porcelain", "--untracked-files=no")
+    rc, out, _ = run_git(adopter_dir, "status", "--porcelain", "--untracked-files=all")
     if rc != 0:
         return False, set()
     dirty = set()
@@ -200,34 +200,35 @@ def _has_calm_reference(text):
 
 
 def find_pointer_file(adopter_dir):
-    """Locate adopter's pointer (`AGENTS.md`, or legacy `CLAUDE.md` when no AGENTS.md pointer exists)."""
+    """Locate adopter's pointer (`AGENTS.md`, or legacy `CLAUDE.md`) and report unreadable pointers."""
     agents_path = os.path.join(adopter_dir, "AGENTS.md")
     claude_path = os.path.join(adopter_dir, "CLAUDE.md")
+    unreadable = []
 
     agents_text = None
-    if os.path.isfile(agents_path):
+    if os.path.isfile(agents_path) or os.path.islink(agents_path):
         try:
             with open(agents_path, encoding="utf-8") as fh:
                 agents_text = fh.read()
-        except OSError:
-            agents_text = None
+        except (OSError, UnicodeDecodeError) as exc:
+            unreadable.append({"kind": "pointer_unreadable", "file": "AGENTS.md", "reason": str(exc)})
 
     claude_text = None
-    if os.path.isfile(claude_path):
+    if os.path.isfile(claude_path) or os.path.islink(claude_path):
         try:
             with open(claude_path, encoding="utf-8") as fh:
                 claude_text = fh.read()
-        except OSError:
-            claude_text = None
+        except (OSError, UnicodeDecodeError) as exc:
+            unreadable.append({"kind": "pointer_unreadable", "file": "CLAUDE.md", "reason": str(exc)})
 
     if agents_text is not None:
         if _has_calm_reference(agents_text) or claude_text is None or _is_agents_redirect(claude_text):
-            return "AGENTS.md", agents_text
+            return "AGENTS.md", agents_text, unreadable
     if claude_text is not None and not _is_agents_redirect(claude_text):
-        return "CLAUDE.md", claude_text
+        return "CLAUDE.md", claude_text, unreadable
     if agents_text is not None:
-        return "AGENTS.md", agents_text
-    return None, None
+        return "AGENTS.md", agents_text, unreadable
+    return None, None, unreadable
 
 
 def extract_pointer_paths(pointer_text):
@@ -448,16 +449,18 @@ def check_adopter(adopter_dir, upstream_dir, apply_changes=False):
     manifest_copy_paths = [e["path"] for e in entries if e["role"] == "copy"]
 
     is_repo, dirty_files = get_dirty_files(adopter_dir)
-    pointer_rel, pointer_text = find_pointer_file(adopter_dir)
+    pointer_rel, pointer_text, pointer_errors = find_pointer_file(adopter_dir)
 
     proposed_links = []
     proposed_copies = []
-    unsafe = []
+    unsafe = list(pointer_errors)
     exempt = []
     applied = []
 
     # 1. Link drift on existing pointer paths (Option A: never flag unlinked manifest files)
     if pointer_rel and pointer_text is not None:
+        pointer_full = os.path.join(adopter_dir, pointer_rel)
+        pointer_is_link = os.path.islink(pointer_full)
         pointer_dirty = (not is_repo) or (pointer_rel in dirty_files)
         renames_to_apply = {}
         for token in extract_pointer_paths(pointer_text):
@@ -466,8 +469,13 @@ def check_adopter(adopter_dir, upstream_dir, apply_changes=False):
             if state in ("ok", "unknown"):
                 continue
             if state == "renamed":
-                if pointer_dirty:
-                    reason = "adopter is not a git repo" if not is_repo else "uncommitted local edits in %s" % pointer_rel
+                if pointer_is_link or pointer_dirty:
+                    if pointer_is_link:
+                        reason = "%s is a symlink; never write through a symlink" % pointer_rel
+                    elif not is_repo:
+                        reason = "adopter is not a git repo"
+                    else:
+                        reason = "uncommitted local edits in %s" % pointer_rel
                     unsafe.append({
                         "kind": "link_rename_blocked",
                         "file": pointer_rel,
@@ -516,8 +524,8 @@ def check_adopter(adopter_dir, upstream_dir, apply_changes=False):
             else:
                 for item in proposed_links:
                     item["changes"] = [c for c in line_changes if item["from"] in c["before"]]
-                if apply_changes:
-                    with open(os.path.join(adopter_dir, pointer_rel), "w", encoding="utf-8") as fh:
+                if apply_changes and not os.path.islink(pointer_full):
+                    with open(pointer_full, "w", encoding="utf-8") as fh:
                         fh.write(new_pointer_text)
                     applied.append({"kind": "pointer_links", "file": pointer_rel, "changes": line_changes})
 
@@ -534,6 +542,22 @@ def check_adopter(adopter_dir, upstream_dir, apply_changes=False):
 
         for local_rel in _find_adopter_copies(adopter_dir, copy_rel, upstream_blobs):
             local_full = os.path.join(adopter_dir, local_rel)
+            if os.path.islink(local_full):
+                try:
+                    with open(local_full, "rb") as fh:
+                        if git_blob_sha(fh.read()) == upstream_sha:
+                            exempt.append({"file": local_rel, "upstream_path": copy_rel, "reason": "symlink"})
+                            continue
+                except OSError:
+                    pass
+                unsafe.append({
+                    "kind": "copy_symlink",
+                    "file": local_rel,
+                    "upstream_path": copy_rel,
+                    "reason": "%s is a symlink; never write through a symlink" % local_rel,
+                })
+                continue
+
             try:
                 with open(local_full, "rb") as fh:
                     local_bytes = fh.read()

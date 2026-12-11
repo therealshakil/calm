@@ -354,6 +354,71 @@ class CalmSyncTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(down_out["status"], "in_step")
 
+    def test_untracked_files_blocked(self):
+        """R2, R3, R11: untracked AGENTS.md or tokens.css count as uncommitted local work."""
+        _write(self.adopter, "README.md", "# Adopter\n")
+        _commit_all(self.adopter, "init")
+
+        _git(self.upstream, "mv", "docs/specs/cli-conventions.md", "docs/specs/007-cli-conventions.md")
+        _write(self.upstream, "tokens.css", "/* calm tokens v2 */\n")
+        _commit_all(self.upstream, "rename and update tokens")
+
+        # Leave AGENTS.md and tokens.css untracked in adopter
+        untracked_agents = "- docs/specs/cli-conventions.md\n"
+        untracked_tokens = "/* calm tokens v1 */\n:root { --calm-bg: #F7F4EC; }\n"
+        _write(self.adopter, "AGENTS.md", untracked_agents)
+        _write(self.adopter, "tokens.css", untracked_tokens)
+
+        rc, out = self._run_cli("--adopter", self.adopter, "--upstream", self.upstream, "--apply")
+        self.assertEqual(rc, 0)
+        kinds = {u["kind"] for u in out["unsafe"]}
+        self.assertIn("link_rename_blocked", kinds)
+        self.assertIn("copy_dirty", kinds)
+        with open(os.path.join(self.adopter, "AGENTS.md"), encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), untracked_agents)
+        with open(os.path.join(self.adopter, "tokens.css"), encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), untracked_tokens)
+
+    def test_unreadable_pointer_reported_unsafe(self):
+        """R11: non-UTF-8 pointer file reports pointer_unreadable instead of silent in_step."""
+        with open(os.path.join(self.adopter, "AGENTS.md"), "wb") as fh:
+            fh.write(b"\xff\xfe\x00invalid utf-8")
+        _commit_all(self.adopter, "binary pointer")
+
+        rc, out = self._run_cli("--adopter", self.adopter, "--upstream", self.upstream)
+        self.assertEqual(rc, 0)
+        self.assertEqual(out["status"], "drift")
+        self.assertEqual(out["unsafe"][0]["kind"], "pointer_unreadable")
+
+    def test_symlink_pointer_and_copy_never_overwritten(self):
+        """Article VII: --apply never writes through symlinks on pointer or copied files."""
+        ext_dir = os.path.join(self.tmp.name, "external")
+        os.makedirs(ext_dir, exist_ok=True)
+        ext_agents = os.path.join(ext_dir, "AGENTS.md")
+        ext_tokens = os.path.join(ext_dir, "tokens.css")
+        with open(ext_agents, "w", encoding="utf-8") as fh:
+            fh.write("- docs/specs/cli-conventions.md\n")
+        with open(ext_tokens, "w", encoding="utf-8") as fh:
+            fh.write("/* calm tokens v1 */\n:root { --calm-bg: #F7F4EC; }\n")
+
+        os.symlink(ext_agents, os.path.join(self.adopter, "AGENTS.md"))
+        os.symlink(ext_tokens, os.path.join(self.adopter, "tokens.css"))
+        _commit_all(self.adopter, "symlinked files")
+
+        _git(self.upstream, "mv", "docs/specs/cli-conventions.md", "docs/specs/007-cli-conventions.md")
+        _write(self.upstream, "tokens.css", "/* calm tokens v2 */\n")
+        _commit_all(self.upstream, "update upstream")
+
+        rc, out = self._run_cli("--adopter", self.adopter, "--upstream", self.upstream, "--apply")
+        self.assertEqual(rc, 0)
+        kinds = {u["kind"] for u in out["unsafe"]}
+        self.assertIn("link_rename_blocked", kinds)
+        self.assertIn("copy_symlink", kinds)
+        with open(ext_agents, encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), "- docs/specs/cli-conventions.md\n")
+        with open(ext_tokens, encoding="utf-8") as fh:
+            self.assertIn("v1", fh.read())
+
 
 if __name__ == "__main__":
     unittest.main()
