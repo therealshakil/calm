@@ -10,6 +10,14 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-11 · calm-sync link scope, confirmation gate, and upstream check
+
+**Q:** When `calm-sync` checks an adopter repo against upstream's manifest (`docs/inherited-surface.md`), should it repair only existing links (Option A), also surface newly added manifest files for full-calm adopters (Option B), or also migrate legacy `CLAUDE.md`-only pointers to `AGENTS.md` (Option C)?
+**Found:** Five-seat cross-family calm council (`claude-opus-5-5`, `claude-sonnet-5-5`, `agy` `pro`, two `agy` `flash` seats) unanimously rejected Option C against `ADOPTING.md`'s no-forced-migration promise (Amendment 8, Spec 016). In Round 2 cross-review, Contrarian connected `docs/research.md` (2026-06-28) with Amendment 7: `reverie` is built-on-calm, so a `calm-*`-only Option B would not have caught its `007-cli-conventions.md` addition while risking repeating unowned notices (Article IV backlog debt). ND/User shifted to Option A and First-principles dropped confidence in B to low. Chair also noted `ADOPTING.md` §1a's full-calm pointer template omits several §3 files, so Option B would false-positive on fresh compliant adopters without a second manifest split. Pre-lock Constitution Steward review then caught three further bounds: defaulting to `--dry-run` and confirming before `--apply` plus guarding dirty local pointer files (Article VII, Spec 012 Check #4), logging this council synthesis here, and scoping the `ADOPTING.md` consistency check to an upstream-only flag/test (exempting `kit` self-paths) so downstream adopter syncs stay one-job and quiet when clean (Articles IV, VI).
+**Decided:** Option A (repair existing links and unmarked stale copies only; no missing-file nag, no forced `CLAUDE.md` migration), read-only `--dry-run` default with confirmation before `--apply` and dirty-file guard, `/calm-sync` plus plain-word triggers (Spec 012 R3), and upstream-only `ADOPTING.md` check. → `docs/specs/009-calm-sync.md`.
+**Verify later:** Inspect the six `calm-*` repos in `CALMED.md` (read-only) during build/dry-run to confirm their pointer shapes; adding report-only missing-file notices remains a two-way door if real drift appears.
+**Sources:** 2026-12-11 Calm Council (5 seats, `claude` + `gemini`) · 2026-12-11 Constitution Steward review · `ADOPTING.md` · `CALMED.md` · `CONSTITUTION.md` (Amendments 7, 8; Articles IV, VI, VII, VIII, IX) · `docs/specs/012-skill-hygiene.md` · `docs/specs/016-host-neutral-calm.md`.
+
 ## 2026-12-10 · Cross-host council first-run opt-in and fallback cascade
 
 **Q:** Should cross-host council seating turn on silently when both CLIs are installed, or ask once on first opportunity? And how should it handle `agy` alone with partner Claude models, quota exhaustion, access errors, and deleted CLIs?
