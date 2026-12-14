@@ -23,8 +23,12 @@ The limits of three and four are judgement calls, not measured thresholds.
 
 **What the trial needs to show:** what it cost, what the lead had to correct, and whether one pass would have done.
 
-**Next:** run it once on a real comparison. If it holds, amend 003; if not, drop it.
-Research: `research.md` 2026-12-14.
+**Trial result (2026-12-14):** it didn't earn its place. Four researchers saved about three minutes,
+and all four files needed corrections or gaps filled.
+[The report](../research/ai-build-practices.md) has the costs.
+
+**Next:** the recommendation is to leave 003 as it is and drop this, unless a much larger comparison turns up.
+The maintainer decides. Research: `research.md` 2026-12-14.
 
 ---
 

@@ -10,6 +10,15 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-14 · AI build practices, December 2026 (→ full report)
+
+**Q:** How do people build with AI agents now, and what could calm borrow? (Also the trial of the wide research lane.)
+**Found:** Agreeing a plan first is ordinary; approval is mostly habit, checks are mostly model-judged, and a separate checker is still uncommon. Of Spec Kit, Kiro, Tessl and OpenSpec, none documents a tool-enforced spec lock in what we read. Tessl paused its spec framework in November 2025.
+**Trial:** four researchers saved about three minutes over running in turn and cost about 221k tokens, plus about 185k to check two of the tools. All four files needed corrections or gaps filled.
+**Recommended (to decide):** change nothing in calm; leave spec 003 as it is and drop the wide lane unless a much larger comparison turns up.
+**Report (product):** [`docs/research/ai-build-practices.md`](./research/ai-build-practices.md).
+**Sources:** in the report.
+
 ## 2026-12-14 · Does new evidence change the one-pass rule?
 
 **Q:** Spec 003 locked one frugal pass over a fan-out. Does what we know now still support that?
