@@ -5,7 +5,7 @@ its research. Promote via the normal flow; Constitution-level changes go through
 
 ---
 
-## Wide research lane — a spike, not yet earned
+## Wide research lane — tried, dropped
 
 **Spec-drop (2026-12-14):** one frugal pass stays the default ([spec 003](./003-research-flow.md)).
 A comparison across independent items might earn a few researchers at once.
@@ -27,8 +27,8 @@ The limits of three and four are judgement calls, not measured thresholds.
 and all four files needed corrections or gaps filled.
 [The report](../research/ai-build-practices.md) has the costs.
 
-**Next:** the recommendation is to leave 003 as it is and drop this, unless a much larger comparison turns up.
-The maintainer decides. Research: `research.md` 2026-12-14.
+**Dropped (2026-12-14), by the maintainer.** Spec 003 stays as it is. A much larger comparison would be
+new evidence, and could reopen this. Research: `research.md` 2026-12-14.
 
 ---
 
