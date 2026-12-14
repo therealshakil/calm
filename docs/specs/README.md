@@ -68,9 +68,9 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
   — amends `011-calm-council`: seats by role tier with zero hard-coded model names, strong models first and
   cross-family preferred, honest single-family label, one-time private opt-in, and a stdlib `-p` bridge
   between Claude Code and `agy` (suite-wide). *Locked (co-authored); built.*
-- **Research that can reopen a decision** → [`./018-research-reopens.md`](./018-research-reopens.md) — amends
-  `003-research-flow`: new evidence can question a lock, and a wide comparison can use a few researchers at
-  once (suite-wide). *Draft; not locked.*
+- **Research that can reopen a decision** → [`./018-research-reopens.md`](./018-research-reopens.md) — when
+  new evidence bears on a lock, the assistant says so once with the original reason; the lock holds until the
+  person changes it (suite-wide). *Locked (co-authored); in force.*
 - **Margin** (app) → [`../../apps/margin/docs/specs/`](../../apps/margin/docs/specs/) — specs 001–005.
 
 ## Parked

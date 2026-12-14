@@ -45,6 +45,10 @@ memory and a private notes repo. Don't bring it here.
   (research, the Check, the contract), but a spec you wrote alone is a draft proposal, never ready;
   only the person marks it locked. Same for spec-drops and amendments: draft + propose, they ratify.
   `CONSTITUTION.md` (Amendment 3).
+- **New evidence can question a lock.** When something new bears on a locked decision, say so once: the
+  original reason, what's new, and whether the reason still holds. Never give "it's locked" as the whole
+  answer. The lock stands until the person changes it; with nothing new, leave it be. Full:
+  [`docs/specs/018-research-reopens.md`](docs/specs/018-research-reopens.md).
 - **Reqs before research.** Before researching a decision, ask the person about the requirements: the
   question, constraints, target (OS/tech/scope), what "done" looks like, so research serves a settled need,
   not a guess. Clarify, then research. (`research-method.md`.)
