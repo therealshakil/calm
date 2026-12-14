@@ -10,6 +10,20 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-14 · Does new evidence change the one-pass rule?
+
+**Q:** Spec 003 locked one frugal pass over a fan-out. Does what we know now still support that?
+**Found:** Partly. The sources broadly agree on shape: parallel agents suit independent, breadth-first work and suit connected work badly.
+(1) **For:** Anthropic reports a multi-agent system beating a single agent by 90.2% on its internal research eval, strongest on "breadth-first queries".
+(2) **Against:** the same post puts multi-agent at about 15x the tokens of a chat, and says token use alone explained 80% of the variance on BrowseComp. So the gain may largely be spend, not structure.
+(3) **Limits:** OpenAI's guide prefers one agent when steps depend on each other or agents share mutable state, and defaults to three at once. Garg suggests two to four per wave, from one real session.
+(4) **Nearby, not direct:** GitHub's Copilot Fusion found multi-model workflows helped on long terminal tasks and never beat the best single model on multi-turn conversation. It routes between models; it isn't a parallel research system.
+(5) **The tool that raised it:** `deep-research-skills` agrees an outline first and saves one file per item, so runs resume. Its validator checks that fields are present, not true, and its report skips uncertain values. Read, not run.
+**Decided:** new evidence may question a lock openly, and the lock holds until the person changes it → `docs/specs/018-research-reopens.md` (locked). One pass stays the default; a bounded wide lane for independent items gets one spike before it's specced → `docs/specs/spec-ideas.md`.
+**Confidence:** medium on the shape, low on the size of any gain. The only research figure is a vendor's internal eval. No source tested equal token budgets for us to compare.
+**Verify later:** the OpenAI guide was read partly through a summary.
+**Sources:** [Anthropic, multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (June 2025) · [OpenAI multi-agent guide](https://developers.openai.com/api/docs/guides/responses-multi-agent) (undated, beta) · [Garg, The Orchestrator's Tax](https://martinfowler.com/articles/orchestrator-tax.html) (July 2026) · [GitHub, Copilot Fusion](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) (December 2026) · [deep-research-skills](https://github.com/Weizhena/deep-research-skills).
+
 ## 2026-12-11 · calm-sync link scope, confirmation gate, and upstream check
 
 **Q:** When `calm-sync` checks an adopter repo against upstream's manifest (`docs/inherited-surface.md`), should it repair only existing links (Option A), also surface newly added manifest files for full-calm adopters (Option B), or also migrate legacy `CLAUDE.md`-only pointers to `AGENTS.md` (Option C)?

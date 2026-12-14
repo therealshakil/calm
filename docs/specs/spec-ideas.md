@@ -5,6 +5,29 @@ its research. Promote via the normal flow; Constitution-level changes go through
 
 ---
 
+## Wide research lane — a spike, not yet earned
+
+**Spec-drop (2026-12-14):** one frugal pass stays the default ([spec 003](./003-research-flow.md)).
+A comparison across independent items might earn a few researchers at once.
+There's a good argument for it and no lived need yet, so it gets one labelled trial before it's specced.
+
+**Rough shape:**
+
+- Only for three or more independent items, each asked the same questions. Connected questions stay with one researcher.
+- The items, questions and budget are agreed together, with one yes, and no approval per batch.
+- At most four researchers at once, each writing only its own file. A stopped run keeps finished items.
+- Every claim carries a source and a confidence level. Uncertain or missing answers stay visible in the report.
+- The lead opens the sources behind the claims the decision rests on.
+
+The limits of three and four are judgement calls, not measured thresholds.
+
+**What the trial needs to show:** what it cost, what the lead had to correct, and whether one pass would have done.
+
+**Next:** run it once on a real comparison. If it holds, amend 003; if not, drop it.
+Research: `research.md` 2026-12-14.
+
+---
+
 ## Constitution steward — keeps calm true to its Constitution (catches breakage + slippage)
 
 **Promoted (2026-11-26):** now spec [`015-constitution-steward.md`](./015-constitution-steward.md), locked and built.
