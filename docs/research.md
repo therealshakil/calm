@@ -10,6 +10,13 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-15 · context-mode, rejected
+
+**Q:** Should calm adopt `context-mode`, a plugin that keeps large tool output out of the agent's context?
+**Found:** A `PreToolUse` hook refuses whole-file Reads over 16 KB, WebFetch and curl. It points the agent to `ctx_execute`, which runs the command, indexes the full output in local SQLite and returns only what the script prints. It has no telemetry. It needs Node 24.15 or later, uses the ELv2 licence (source-available), and sits beside a paid hosted Gateway that proxies every request. `ctx_execute` runs any shell command on the host. Claude Code's prompts check the tool, not the command, so you either approve every call or allow it all and skip the Bash allowlist and sandbox. Each refused Read also costs an extra turn, and Claude Code already writes large output to a file and shows a preview.
+**Decided:** Rejected. Bypassing the permission model outweighs the token saving, and calm's habits (line-range reads, `head`/`grep`, subagents for broad work) already cover most of it. Two ideas could be built small under the Subtraction Ladder if a need appears: a hard limit on large reads, and a short state block after compaction. Read, not run.
+**Sources:** [mksglu/context-mode README](https://github.com/mksglu/context-mode) (read 2026-12-15).
+
 ## 2026-12-14 · AI build practices, December 2026 (→ full report)
 
 **Q:** How do people build with AI agents now, and what could calm borrow? (Also the trial of the wide research lane.)
