@@ -32,9 +32,6 @@ Takes the layers it names; its own rules for the rest.
 - **[Longshelf](https://github.com/therealshakil/longshelf)** — a private cloud mirror of a Calibre library,
   with a web reader that works offline. Began on an early calm-ds and keeps it as guidance: quiet,
   predictable, no pressure. Its own look (an oxblood accent), its own constitution and workflow.
-- **reverie** (private) — a self-curating poetry gallery; the poem is the art, the image born from the
-  poem. Takes the method, voice and mechanics; its own identity (a 90s skate-zine register, marker-orange
-  spot).
-- **dotfiles** (private) — the machine handover: HANDOFF.md holds the facts, SETUP.md runs a
-  choices-up-front, resumable installer through a `claude` session. Takes the Articles, method, voice and
-  mechanics; no visual surface, so no identity.
+- **[reverie](https://reveriezine.neocities.org)** (source private) — a self-curating poetry gallery; the
+  poem is the art, the image born from the poem. Takes the method, voice and mechanics; its own identity
+  (a 90s skate-zine register, marker-orange spot).
