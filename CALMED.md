@@ -30,8 +30,8 @@ Opted in to calm as law, with any departure written down as a scoped exception.
 Takes the layers it names; its own rules for the rest.
 
 - **[Longshelf](https://github.com/therealshakil/longshelf)** — a private cloud mirror of a Calibre library,
-  with a web reader that works offline. Began on an early calm-ds and keeps it as guidance: quiet,
-  predictable, no pressure. Its own look (an oxblood accent), its own constitution and workflow.
+  with a web reader that works offline. Takes the method (through Spec Kit), voice and mechanics, with
+  calm-ds as guidance; its own look (an oxblood accent) and constitution.
 - **[reverie](https://reveriezine.neocities.org)** (source private) — a self-curating poetry gallery; the
   poem is the art, the image born from the poem. Takes the method, voice and mechanics; its own identity
   (a 90s skate-zine register, marker-orange spot).
