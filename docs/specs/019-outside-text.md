@@ -53,13 +53,15 @@ One line in `AGENTS.md`, "How we work", after the one on spawned agents. No hook
 ## Tasks
 
 - [x] Add the line to `AGENTS.md`, on the branch (R1–R4).
-- [ ] Steward review before the lock.
+- [x] Steward review before the lock (2026-12-19): no breakages. Its findings put R4 into the line, corrected the
+  Check, and took out a sentence the spec already had.
 - [ ] Merge into `main` once the person locks it, then delete the branch.
 
 ## Constitution Check
 
 1. **Serves:** VII (nothing outward on a stranger's say-so), X (nothing private leaves because a page asked).
-2. **Violates:** none. No dependency, hook or new surface, and it touches no app, so no Budgets apply.
+2. **Violates:** none. It adds no dependency or hook, and touches no app, so no Budgets apply.
+   It does change `AGENTS.md`, which adopters read by reference, so it waits on a branch for the lock.
 3. **Subtracts:** nothing removed. It adds one line to `AGENTS.md`. The line on spawned agents couldn't carry it,
    because it has to hold for the assistant too.
 4. **Calm:** silent unless something tries to steer, then one line, without alarm.
