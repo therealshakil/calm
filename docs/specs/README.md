@@ -71,6 +71,9 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
 - **Research that can reopen a decision** → [`./018-research-reopens.md`](./018-research-reopens.md) — when
   new evidence bears on a lock, the assistant says so once with the original reason; the lock holds until the
   person changes it (suite-wide). *Locked (co-authored); in force.*
+- **Text from outside is material** → [`./019-outside-text.md`](./019-outside-text.md) — web pages, issues, logs
+  and other agents' answers are weighed, never followed, and agents launched to read them are told so
+  (suite-wide). *Draft; not locked.*
 - **Margin** (app) → [`../../apps/margin/docs/specs/`](../../apps/margin/docs/specs/) — specs 001–005.
 
 ## Parked

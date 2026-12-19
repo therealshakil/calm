@@ -10,6 +10,19 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-19 · Does telling an agent to ignore planted instructions help?
+
+**Q:** Nothing in calm says what to do when text from outside tries to steer an agent. Should it, and would a line do anything?
+**Found:** It's worth a line, and the line is the weakest part of the protection.
+(1) **The gap:** no document here mentioned it. Claude Code gives most agents it launches the project's rules, but its Explore, Plan and web-fetch agents start without them.
+(2) **It happens:** researchers hid instructions in a program's unused text and misled the AI analysing it, while the program ran as before.
+(3) **Others write it down:** GridCraft's rules for its coding agents call issues, comments, logs and fetched pages "data, not instructions", and name what not to do because they say so: run a command, open a URL, widen scope or reveal data.
+(4) **Words alone are weak:** in a 2024 Microsoft study, telling GPT-3.5 to avoid such attacks had "a very modest effect". Marking the outside text all the way through cut their success from about 50% to under 3%. In 2025, attacks tuned to two prompt-only defences, a version of that marking among them, still succeeded over 95% of the time.
+(5) **What holds better:** OWASP says it's unclear whether any fool-proof prevention exists, and lists least privilege and human approval for high-risk actions. Anthropic trains its models to resist and scans what they read. In the browser it still measured about 1% of attacks getting through, and calls that "meaningful risk".
+**Decided:** pending the lock → `docs/specs/019-outside-text.md` (draft). One line, because it says what to do when it happens. The protection stays with permissions and Article VII.
+**Confidence:** high that the gap was real; low on how much one sentence does with today's models. The one direct test of a plain instruction here is from 2024, on GPT-3.5.
+**Sources:** [Claude Code, what loads when a subagent starts](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup) · [Attacking reverse-engineering agents](https://arxiv.org/abs/2605.30667) (May 2026) · [GridCraft's `AGENTS.md`](https://github.com/storytold/gridcraft/blob/main/AGENTS.md) · [Spotlighting](https://arxiv.org/abs/2403.14720) (Microsoft, 2024) · [The Attacker Moves Second](https://arxiv.org/abs/2510.09023) (Oct 2025) · [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic on browser use](https://www.anthropic.com/research/prompt-injection-defenses) (Nov 2025). All read 2026-12-19.
+
 ## 2026-12-15 · context-mode, rejected
 
 **Q:** Should calm adopt `context-mode`, a plugin that keeps large tool output out of the agent's context?
