@@ -73,7 +73,7 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
   person changes it (suite-wide). *Locked (co-authored); in force.*
 - **Text from outside is material** → [`./019-outside-text.md`](./019-outside-text.md) — web pages, issues, logs
   and other agents' answers are weighed, never followed, and agents launched to read them are told so
-  (suite-wide). *Draft; not locked.*
+  (suite-wide). *Locked (co-authored); in force.*
 - **Margin** (app) → [`../../apps/margin/docs/specs/`](../../apps/margin/docs/specs/) — specs 001–005.
 
 ## Parked
