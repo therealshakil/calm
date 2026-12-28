@@ -20,7 +20,7 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 (4) **Switching isn't free:** a new level can invalidate the prompt cache, so the next reply may cost more. A natural break is the better moment.
 (5) **Splitting planner and builder:** in one person's test, a Neon and Hydrogen pair at xhigh used about 32% less quota than Neon alone at xhigh, and saved nothing against Neon at high. Every run scored 100, so it says nothing about quality.
 (6) **Seeing the level:** Claude Code sets `CLAUDE_EFFORT` in the shell (seen live, not found in the docs). No equivalent found in `agy`.
-**Decided:** nothing yet. Draft proposal → `docs/specs/021-effort-suggestions.md`.
+**Decided:** suggest in both directions, once, and never switch for the person → `docs/specs/021-effort-suggestions.md` (locked). On trial until 2027-01-04 before it reaches `AGENTS.md`.
 **Confidence:** medium that xhigh is often poor value, since the figures cover one model on a general index, not coding. Low on the exact signs for switching, which are reasoned, not sourced.
 **Verify later:** the Claude Code page was read partly through a summary; whether `CLAUDE_EFFORT` follows a mid-session change.
 **Sources:** [Anthropic, effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Claude Code, model configuration](https://code.claude.com/docs/en/model-config) · [MetricNexus on Hydrogen, citing Artificial Analysis](https://metricnexus.ai/blog/gemini-4-hydrogen-benchmarks-pricing) · [ai-muninn, Orchestrator quota test](https://ai-muninn.com/en/blog/antigravity-orchestrator-swarm-real-work). All read 2026-12-28.

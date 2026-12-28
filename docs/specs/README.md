@@ -76,7 +76,7 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
   (suite-wide). *Locked (co-authored); in force.*
 - **Suggesting a change of effort** → [`./021-effort-suggestions.md`](./021-effort-suggestions.md) — when the
   effort level clearly doesn't fit the work, the assistant says so once, with the command; the person decides
-  (suite-wide). *Draft proposal; nothing built.*
+  (suite-wide). *Locked (co-authored); on trial until 2027-01-04.*
 - **Margin** (app) → [`../../apps/margin/docs/specs/`](../../apps/margin/docs/specs/) — specs 001–005.
 
 ## Parked
