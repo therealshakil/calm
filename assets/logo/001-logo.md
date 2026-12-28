@@ -1,7 +1,7 @@
 # Spec — The desk light, calm's logo
 <!-- filename: 001-logo.md — numbered per collection, in introduction order -->
 
-**Status:** draft, for the person to lock · **Date:** 2026-12-28 · **Scope:** suite-wide (calm and the `calm-*` repos)
+**Status:** locked by the person (2026-12-28); in force · **Date:** 2026-12-28 · **Scope:** suite-wide (calm and the `calm-*` repos)
 
 A desk lamp that is also the letter c, drawn in one ink.
 
@@ -41,8 +41,8 @@ Each `-dark` file is bone ink, for dark grounds.
 - **R3 (Ubiquitous).** The logo shall keep clear space around it, at least a quarter of its own height.
 - **R4 (Ubiquitous).** A page shall show the logo at most once, and it shall not move.
 - **R5 (Event).** WHEN the logo is an image that carries meaning, its alternative text shall be "calm".
-- **R6 (Ubiquitous).** On a public site, the lamp shall come first, and the full word is for READMEs.
-  Many things are called calm; the lamp is the part that's ours.
+- **R6 (Ubiquitous).** On a public site or a README, the logo shall be the lamp alone. The full word is for places
+  where the name isn't already beside it. Many things are called calm; the lamp is the part that's ours.
 - **R7 (Optional).** WHERE a surface is text only, it shall use
   [drift's plain wordmark](../drift/docs/specs/001-drift.md) and never an ASCII copy of the lamp.
 
@@ -66,10 +66,10 @@ Each `-dark` file is bone ink, for dark grounds.
 ## Tasks
 
 - [x] Draw the mark, the small version and the word, for light and dark (R1, R2).
-- [x] Put the logo at the top of calm's README (R5, R6).
+- [x] Put the lamp at the top of calm's README (R5, R6).
 - [x] Point to it from `docs/identity.md` and the `calm-ds` skill.
 - [x] Steward review (2026-12-28): no breakages. It found the clear space in R3 was more than the README gives; R3 is now a quarter of the height.
-- [ ] The person locks.
+- [x] The person locks (2026-12-28), with the lamp alone in the README.
 
 ## Constitution Check
 

@@ -18,7 +18,7 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 (2) **Snail**, a c written on into a snail, felt the most hand-drawn, but it says slow.
 (3) **Desk light**, a c bent into a lamp, blurred most when tiny, so it got a heavier small drawing.
 Softening the lamp's shade into its neck lost the lamp, so the dome stays distinct and only its corners are soft.
-**Decided:** the desk light, chosen by the person: "focused, but soft" → [`assets/logo/001-logo.md`](../assets/logo/001-logo.md) (draft).
+**Decided:** the desk light, chosen by the person: "focused, but soft" → [`assets/logo/001-logo.md`](../assets/logo/001-logo.md) (locked).
 **Confidence:** high on legibility, which was looked at, not measured. Low on distinctiveness: the lookalike search was brief and covered only the snail and the power sign.
 **Sources:** drawn and judged here; no outside source carries the decision.
 

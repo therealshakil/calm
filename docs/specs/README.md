@@ -11,7 +11,7 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
   — the calm terminal theme (paper + ink, IBM Plex Mono, OS-following, two-layer host theming).
   *Locked (co-authored); shipped.*
 - **The desk light** (logo) → [`../../assets/logo/001-logo.md`](../../assets/logo/001-logo.md)
-  — calm's drawn mark: a desk lamp that is also a c, in one ink (suite-wide). *Draft.*
+  — calm's drawn mark: a desk lamp that is also a c, in one ink (suite-wide). *Locked (co-authored); in force.*
 - **Calm Markdown** → [`./002-calm-markdown.md`](./002-calm-markdown.md) — authoring style for all docs
   (suite-wide). *Locked; style in force.*
 - **CLI conventions** → [`./007-cli-conventions.md`](./007-cli-conventions.md) — how calm reaches the command line

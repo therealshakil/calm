@@ -172,12 +172,12 @@ Ratified into the Constitution as **Article XI** (Amendment 5, 2026-06-30) — s
 
 ## 9. The desk light, calm's logo
 
-*(Draft, 2026-12-28; the person locks. Full: [`assets/logo/001-logo.md`](../assets/logo/001-logo.md).)*
+*(Locked 2026-12-28. Full: [`assets/logo/001-logo.md`](../assets/logo/001-logo.md).)*
 
 A desk lamp that is also the letter c. **Focused, but soft:** one light on, and the rest of the room quiet.
 
 - One flat ink on its ground. No clay, no gradient, no motion.
-- The lamp alone is the mark; as the c in "calm" it is the full logo.
+- The lamp alone is the mark, and it leads in public. As the c in "calm" it is the full logo.
 - At 24 px or less, use the small drawing.
 - Once on a page, with room around it. Text-only surfaces keep drift's plain wordmark.
 
