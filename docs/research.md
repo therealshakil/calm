@@ -10,6 +10,21 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-28 · When is a change of effort worth suggesting?
+
+**Q:** Both hosts let you set how hard the model thinks. When could an assistant usefully suggest a change?
+**Found:** The middle levels suit most work, and both ends need a reason.
+(1) **The top buys little:** on a general index, Gemini 4 Hydrogen gained 3 points from high to xhigh for about 69% more cost per task.
+(2) **Dropping can cost quality:** high to medium lost 10 points and saved about 57%.
+(3) **The vendor's advice:** Anthropic says to start Opus 5.6 and Sonnet 5.6 at medium, and warns that max "can use many more tokens for no gain" on Sonnet 5.6.
+(4) **Switching isn't free:** a new level can invalidate the prompt cache, so the next reply may cost more. A natural break is the better moment.
+(5) **Splitting planner and builder:** in one person's test, a Neon and Hydrogen pair at xhigh used about 32% less quota than Neon alone at xhigh, and saved nothing against Neon at high. Every run scored 100, so it says nothing about quality.
+(6) **Seeing the level:** Claude Code sets `CLAUDE_EFFORT` in the shell (seen live, not found in the docs). No equivalent found in `agy`.
+**Decided:** nothing yet. Draft proposal → `docs/specs/021-effort-suggestions.md`.
+**Confidence:** medium that xhigh is often poor value, since the figures cover one model on a general index, not coding. Low on the exact signs for switching, which are reasoned, not sourced.
+**Verify later:** the Claude Code page was read partly through a summary; whether `CLAUDE_EFFORT` follows a mid-session change.
+**Sources:** [Anthropic, effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Claude Code, model configuration](https://code.claude.com/docs/en/model-config) · [MetricNexus on Hydrogen, citing Artificial Analysis](https://metricnexus.ai/blog/gemini-4-hydrogen-benchmarks-pricing) · [ai-muninn, Orchestrator quota test](https://ai-muninn.com/en/blog/antigravity-orchestrator-swarm-real-work). All read 2026-12-28.
+
 ## 2026-12-19 · Does telling an agent to ignore planted instructions help?
 
 **Q:** Nothing in calm says what to do when text from outside tries to steer an agent. Should it, and would a line do anything?
