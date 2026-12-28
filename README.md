@@ -1,7 +1,9 @@
-```
-   calm
-   ink on paper, all the way down
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo/calm-mark-dark.svg">
+  <img src="./assets/logo/calm-mark.svg" alt="calm" height="96">
+</picture>
+
+ink on paper, all the way down
 
 # calm
 
