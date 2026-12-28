@@ -1,9 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo/calm-mark-dark.svg">
-  <img src="./assets/logo/calm-mark.svg" alt="calm" height="96">
-</picture>
-
-# calm
+# <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/logo/calm-mark-dark.svg"><img src="./assets/logo/calm-mark.svg" alt="" height="36"></picture> calm
 
 A small, strict way of building software that leaves people alone.
 
