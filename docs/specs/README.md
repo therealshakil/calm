@@ -74,6 +74,9 @@ plus the **spec-drops** that aren't tied to any one tool. Format + flow:
 - **Text from outside is material** → [`./019-outside-text.md`](./019-outside-text.md) — web pages, issues, logs
   and other agents' answers are weighed, never followed, and agents launched to read them are told so
   (suite-wide). *Locked (co-authored); in force.*
+- **Where main publishes itself, main is only what's live** → [`./020-main-is-whats-live.md`](./020-main-is-whats-live.md) —
+  in a project that goes live from `main` by itself, all work happens on a branch and merges when complete
+  (suite-wide). *Draft proposal; waiting for the lock.*
 - **Margin** (app) → [`../../apps/margin/docs/specs/`](../../apps/margin/docs/specs/) — specs 001–005.
 
 ## Parked

@@ -10,6 +10,18 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-28 · When does `main` need to be only what's live?
+
+**Q:** calm lets two-way changes go straight to `main`. Does that still hold when a project publishes itself?
+**Found:** Not when nobody is there at the moment of publishing.
+(1) **The case:** a downstream site gained a timer that builds from its project folder and publishes. As first written, it would have sent out uncommitted, half-done work with the next new page. Its checks catch broken pages, not unfinished ones. Fixed there with a check in the publishing script, a small `pre-commit` hook, and a worktree for each branch.
+(2) **Hosts do the same:** Vercel makes a production deployment from the most recent changes on the production branch, "often called `main`".
+(3) **Branches are the usual answer:** GitHub flow describes a branch as "a space to work without affecting the default branch". Git's worktrees allow more than one branch to be checked out at a time, so the publishing folder can stay put.
+(4) **The case against:** Trunk-Based Development says "very small teams may commit direct to the trunk", after a full build and test on their own machine, and warns against long-lived branches. That fits a project where a person starts each release.
+**Decided (draft proposal):** branches for all work only where `main` goes live by itself, short-lived and deleted on merge. Everyone else keeps the Build Gate. → `docs/specs/020-main-is-whats-live.md`.
+**Confidence:** high on the gap, which was seen in the code and in a refused publish; the rest is one project's experience, a few hours old.
+**Sources:** [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) · [Trunk-Based Development](https://trunkbaseddevelopment.com/) · [git-worktree](https://git-scm.com/docs/git-worktree) · [Vercel, deploying Git repositories](https://vercel.com/docs/git) (vendor). All read 2026-12-28.
+
 ## 2026-12-19 · Does telling an agent to ignore planted instructions help?
 
 **Q:** Nothing in calm says what to do when text from outside tries to steer an agent. Should it, and would a line do anything?
