@@ -38,8 +38,9 @@ Advances VII (nothing goes out that the person didn't mean to send) and II (a jo
   and each branch shall have its own working copy (`git worktree`).
 - **R5 (Unwanted).** IF that folder is off `main` or holds uncommitted work, THEN the job shall publish nothing,
   keep what was waiting, and record why.
-- **R6 (Optional).** WHERE content goes live in the same step that commits it, such as a post or a page a job adds,
-  it may be committed to `main` directly.
+- **R6 (Optional).** WHERE the person has agreed that a kind of content may go live without them, such as pages a job adds,
+  that content may be committed to `main` directly, in the step that publishes it.
+  This is the one exception to 007's rule that nothing reaches `main` until the person locks.
 
 ## Not this (non-goals)
 
@@ -59,10 +60,13 @@ Advances VII (nothing goes out that the person didn't mean to send) and II (a jo
 One line in `AGENTS.md`, "How we work", after "Always autopush":
 
 > **Where `main` publishes itself, `main` is only what's live.** If a timer or a host puts `main` out without a person
-> starting it, all work goes on a branch, small fixes included, and merges when it's complete. A folder that a job
-> publishes from stays on `main`; each branch gets its own worktree. Full: `docs/specs/020-main-is-whats-live.md`.
+> starting it, all work goes on a branch, small fixes included, and merges when it's complete. Only content the person
+> has agreed can go live without them is committed to `main` directly. A folder that a job publishes from stays on
+> `main`, and each branch gets its own worktree; if that folder isn't clean, the job publishes nothing and says why.
+> Full: `docs/specs/020-main-is-whats-live.md`.
 
-014's R6 gets a pointer here, because this narrows it for these projects.
+014's R6 and 007's Commits section each get a pointer here, because this narrows both for these projects:
+014 lets two-way changes go straight to `main`, and 007 lets single-concern ones, once locked.
 
 The downstream site holds to it with a nine-line `pre-commit` hook, and a check in its publishing script.
 That's an example to copy, not something calm ships.
@@ -77,15 +81,17 @@ That's an example to copy, not something calm ships.
 
 ## Tasks
 
-- [ ] Steward review before the lock.
+- [x] Steward review before the lock (2026-12-28): no breakages. Its findings limited R6 to content the person has agreed to,
+  named what this narrows in 007, and put R5 and R6 into the line.
 - [ ] Locked by the person.
-- [ ] Add the line to `AGENTS.md` (R1–R6), and the pointer to 014's R6.
+- [ ] Add the line to `AGENTS.md` (R1–R6), and the pointers to 014's R6 and 007's Commits section.
 - [ ] Merge, delete the branch, move the live copy forward.
 
 ## Constitution Check
 
 1. **Serves:** VII (nothing goes out unmeant), II (a job can run unwatched), and the "`main` = live" convention in 007.
-2. **Violates:** none found. No dependency, hook or script in calm. It touches no app, so no Budgets apply.
+2. **Violates:** none found. R6 lets some content go out unseen, and stays within VII because the person agreed to that
+   kind of content first. No dependency, hook or script in calm. It touches no app, so no Budgets apply.
    It would change `AGENTS.md`, which adopters read by reference, so it waits on a branch for the lock.
 3. **Subtracts:** nothing removed. It adds one line to `AGENTS.md`, for a case the existing rules assumed away.
    In the project, it takes away remembering to pause a job before starting work.
