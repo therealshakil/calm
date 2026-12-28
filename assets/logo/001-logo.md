@@ -38,7 +38,7 @@ Each `-dark` file is bone ink, for dark grounds.
 - **R1 (Ubiquitous).** The logo shall be one flat ink: `--calm-fg` for the ground it sits on.
   No clay, gradient, shadow or outline.
 - **R2 (State).** WHILE the lamp is shown at 24 px or less, the surface shall use the small drawing.
-- **R3 (Ubiquitous).** The logo shall keep clear space around it, at least as wide as the lamp's shade.
+- **R3 (Ubiquitous).** The logo shall keep clear space around it, at least a quarter of its own height.
 - **R4 (Ubiquitous).** A page shall show the logo at most once, and it shall not move.
 - **R5 (Event).** WHEN the logo is an image that carries meaning, its alternative text shall be "calm".
 - **R6 (Ubiquitous).** On a public site, the lamp shall come first, and the full word is for READMEs.
@@ -68,11 +68,12 @@ Each `-dark` file is bone ink, for dark grounds.
 - [x] Draw the mark, the small version and the word, for light and dark (R1, R2).
 - [x] Put the logo at the top of calm's README (R5, R6).
 - [x] Point to it from `docs/identity.md` and the `calm-ds` skill.
-- [ ] Steward review, then the person locks.
+- [x] Steward review (2026-12-28): no breakages. It found the clear space in R3 was more than the README gives; R3 is now a quarter of the height.
+- [ ] The person locks.
 
 ## Constitution Check
 
 1. **Serves:** VI (one quiet ink, still, shown once) and XI (drawn, a little uneven, in calm's own hand).
-2. **Violates:** none found by the author; the steward checks before the lock.
+2. **Violates:** none. Checked against the Articles and Banned patterns by the steward; it touches no app, so no Budgets apply.
 3. **Subtracts:** the boxed text header in calm's README. It adds six small SVG files and no dependency.
 4. **Calm:** nothing moves, so reduced motion holds. Light, dark, tiny and image-missing are all covered.
