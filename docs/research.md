@@ -10,6 +10,20 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-28 · CI and a protected `main` for calm, not now
+
+**Q:** Should calm add automatic checks, a protected `main` with a separate GitHub account for assistants, both, or something smaller?
+**Found:** A post on a home setup, where agents can open pull requests but can't merge, prompted the question. Two people in its thread with similar setups barely look at the pull requests they merge.
+On GitHub the rules would be free for a public repo, and one machine account is allowed beside a personal one.
+Spec 014 already says "No CI, no required reviews, no branch protection", because with one maintainer the Build Gate is the review.
+A calm council (five advisors, two model families, two rounds) kept that lock without dissent. Two wanted no change. Three wanted the 27 tests, about 5 seconds, run by a local hook before a push; one of those also wanted direct changes to scripts or skills to ask first.
+Three first proposed stopping direct pushes that touch the 14 inherited paths. Replayed on the 17 non-merge commits on `main` since 2026-11-26, that rule stops 6, five of them only edits to `CALMED.md`.
+The council was told a draft had reached `main` before its lock. That was wrong: git shows it waited on a branch and was merged after the lock, and the advisors never saw the correction. So there's no known case of the gate failing, though only that one change was traced.
+**Decided:** leave it as it is, chosen by the person. Spec 014 stands → [`014-calm-in-the-open.md`](./specs/014-calm-in-the-open.md) (non-goals).
+**Look again if:** a one-way change reaches `main` without the person's lock, a broken script gets through, or someone else starts relying on calm.
+**Confidence:** high on no CI and no protected `main`; medium on skipping the local tests, which are cheap to add later.
+**Sources:** [My little software factory](https://obryant.dev/p/little-software-factory/) and [its Hacker News thread](https://news.ycombinator.com/item?id=51080911) (personal experience); [GitHub on rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) and [its terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (vendor); calm's own git history. All read 2026-12-28. The council's views are model opinion.
+
 ## 2026-12-28 · A logo for calm
 
 **Q:** What should calm's mark be, on its README, its sites and the calm desktop?
