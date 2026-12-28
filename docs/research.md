@@ -10,6 +10,18 @@ landed in. If something was reasoned rather than sourced, say so honestly and ma
 
 ---
 
+## 2026-12-28 · A logo for calm
+
+**Q:** What should calm's mark be, on its README, its sites and the calm desktop?
+**Found:** Three ideas were drawn in one ink and looked at from 16 px up, on paper and on ink, in a README, a browser tab, a top bar and a boot screen.
+(1) **At rest**, the power sign turned onto its side, was the clearest when tiny, but could pass for a shutdown button in a menu corner.
+(2) **Snail**, a c written on into a snail, felt the most hand-drawn, but it says slow.
+(3) **Desk light**, a c bent into a lamp, blurred most when tiny, so it got a heavier small drawing.
+Softening the lamp's shade into its neck lost the lamp, so the dome stays distinct and only its corners are soft.
+**Decided:** the desk light, chosen by the person: "focused, but soft" → [`assets/logo/001-logo.md`](../assets/logo/001-logo.md) (draft).
+**Confidence:** high on legibility, which was looked at, not measured. Low on distinctiveness: the lookalike search was brief and covered only the snail and the power sign.
+**Sources:** drawn and judged here; no outside source carries the decision.
+
 ## 2026-12-19 · Does telling an agent to ignore planted instructions help?
 
 **Q:** Nothing in calm says what to do when text from outside tries to steer an agent. Should it, and would a line do anything?

@@ -17,6 +17,7 @@ Canonical sources, all in the calm repo (`~/.local/share/calm/live` when install
 | The words | `docs/calm-language.md` |
 | Tokens | `tokens.css` |
 | Fonts, base64 | `calm-fonts.css` |
+| The logo | `assets/logo/` (rules: `001-logo.md`) |
 | Start here | `assets/scaffold/starter.html` |
 | Held by a machine | `scripts/calm-check.py` (spec: `docs/specs/013-calm-check.md`) |
 | Governing law | `CONSTITUTION.md` (Articles VI, IX, XI) |
