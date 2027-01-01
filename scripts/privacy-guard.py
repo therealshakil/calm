@@ -35,7 +35,8 @@ import sys
 
 TERMS = os.environ.get("CALM_PRIVACY_TERMS", os.path.expanduser("~/Projects/calm-private/privacy-terms.txt"))
 SKIP = os.environ.get("CALM_PRIVACY_SKIP", os.path.expanduser("~/Projects/calm-private/privacy-skip.txt"))
-PUSH = re.compile(r"(?:^|[\s;&|(])git\s(?:[^;&|]*\s)?push\b")
+SEPARATORS = ";&|()\n"
+PUSH = re.compile(r"(?:^|[\s;&|('\"])git\s(?:[^;&|]*\s)?push\b")
 
 
 def is_agy_payload(payload):
@@ -90,15 +91,62 @@ def pattern(term):
     return re.compile(left + re.escape(term) + right, re.IGNORECASE)
 
 
-def repo_dir(command, cwd):
+def split(command):
+    """Shell words, with separators (`&&`, `;`, newline, brackets) as words of their own."""
+    lex = shlex.shlex(command.replace("\\\n", " "), posix=True, punctuation_chars=SEPARATORS)
+    lex.whitespace, lex.whitespace_split, lex.commenters = " \t\r", True, ""
     try:
-        words = shlex.split(command)
-    except ValueError:
-        words = command.split()
-    for i, w in enumerate(words[:-1]):
-        if w == "-C":
-            return os.path.expanduser(words[i + 1])
-    return cwd
+        return list(lex)
+    except ValueError:  # a stray quote, as in a heredoc: read it line by line
+        lines = command.split("\n")
+        if len(lines) == 1:
+            return command.split()
+        return [w for line in lines for w in split(line) + ["\n"]]
+
+
+def push_dirs(command, cwd):
+    """Every folder a `git push` in this command runs in, following `cd` and `git -C`."""
+    found, names, outer, here, before, words = [], {}, [], cwd, cwd, []
+
+    def folder(base, word):
+        word = re.sub(r"\$\{?(\w+)\}?", lambda m: names.get(m[1], os.environ.get(m[1], m[0])), word)
+        path = os.path.normpath(os.path.join(base, os.path.expanduser(word)))
+        return path if os.path.isdir(path) else base  # can't tell: stay where we were
+
+    for w in split(command) + ["\n"]:
+        if not w or w.strip(SEPARATORS):
+            words.append(w)
+            continue
+        while words and words[0] in ("if", "then", "else", "do", "{", "!"):
+            words.pop(0)
+        while words and re.match(r"\w+=", words[0]):
+            name, value = words.pop(0).split("=", 1)
+            names[name] = value
+        if words and words[0] in ("cd", "pushd", "popd"):
+            to = next((a for a in words[1:] if a == "-" or not a.startswith("-")), "~")
+            back = to == "-" or words[0] == "popd"
+            here, before = (before if back else folder(here, to)), here
+        elif "git" in words:
+            at, rest = here, iter(words[words.index("git") + 1:])
+            for a in rest:
+                if a == "-C":
+                    at = folder(at, next(rest, "."))
+                elif a in ("-c", "--git-dir", "--work-tree", "--namespace"):
+                    next(rest, None)
+                elif not a.startswith("-"):
+                    if a == "push":
+                        found.append(at)
+                    break
+        for a in words:  # a command inside a command: bash -c "cd x && git push"
+            if " " in a and PUSH.search(a):
+                found += push_dirs(a, here)
+        words = []
+        for bracket in w:
+            if bracket == "(":
+                outer.append((here, before))
+            elif bracket == ")" and outer:
+                here, before = outer.pop()
+    return list(dict.fromkeys(found)) or [cwd]
 
 
 def git(repo, *args):
@@ -161,13 +209,11 @@ def main():
         return emit_allow(is_agy)
     ws = payload.get("workspacePaths") or []
     base_cwd = payload.get("cwd") or (ws[0] if ws else os.getcwd())
-    repo = repo_dir(command, base_cwd)
-    if not os.path.isdir(repo):
-        return emit_allow(is_agy)
-    name = slug(repo)
-    if not is_public(name):
-        return emit_allow(is_agy)
-    found = findings(repo, [(t, pattern(t)) for t in raw], load_skips(name))
+    found = []
+    for repo in push_dirs(command, base_cwd):
+        name = slug(repo) if os.path.isdir(repo) else None
+        if is_public(name):
+            found += findings(repo, [(t, pattern(t)) for t in raw], load_skips(name))
     if not found:
         return emit_allow(is_agy)
     out = ["privacy-guard — this push would publish private words, so it was stopped. Fix the commit"

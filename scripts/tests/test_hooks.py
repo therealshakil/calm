@@ -150,6 +150,81 @@ class TestPrivacyGuard(unittest.TestCase):
         self.assertEqual(res.returncode, 0)
         self.assertEqual(json.loads(res.stdout), {"decision": "allow"})
 
+    def push_from_elsewhere(self, command):
+        """Run the guard on a command started in a folder that isn't the repo."""
+        elsewhere = os.path.join(self.tmp, "elsewhere")
+        os.makedirs(elsewhere, exist_ok=True)
+        subprocess.run(["git", "-C", elsewhere, "init", "-q"], check=True)
+        gh = os.path.join(self.tmp, "gh")  # a stand-in, so no network is needed
+        with open(gh, "w", encoding="utf-8") as fh:
+            fh.write("#!/bin/sh\necho public\n")
+        os.chmod(gh, 0o755)
+        payload = json.dumps({"tool_input": {"command": command}, "cwd": elsewhere})
+        return run_script(
+            "privacy-guard.py",
+            payload,
+            {
+                "CALM_PRIVACY_TERMS": self.terms,
+                "CALM_PRIVACY_SKIP": self.skip,
+                "PATH": self.tmp + os.pathsep + os.environ["PATH"],
+            },
+        )
+
+    def test_finds_the_repo_a_push_really_runs_in(self):
+        r = self.repo
+        for command in (
+            f"cd {r} && git push",
+            f"cd '{r}'; git push origin main 2>&1 | tail -1",
+            f"cd {r}\ngit push",
+            f"cd {self.tmp} && cd repo && git push",
+            "cd ../repo && git push",
+            "git -C ../repo push",
+            f"git -C {self.tmp} -C repo push",
+            f"(cd {r} && git push)",
+            f"pushd {r} && git push && popd",
+            f"cd {r} && cd / && cd - && git push",
+            f"git -C {self.tmp}/elsewhere status && git -C {r} push",
+            f"git push; git -C {r} push",
+            f"R={r}; git -C $R push",
+            f'R={r} && cd "${{R}}" && git push',
+            f'bash -c "cd {r} && git push"',
+            f"bash -c 'git -C {r} push'",
+            f"cd {r} && \\\n  git push",
+            f"cd {r}\ngit commit -F - <<'EOF'\nit's a note\nEOF\ngit push",
+            f"cd {r} && git -c user.name=push push",
+            f"{{ cd {r}; git push; }}",
+            f"if cd {r}; then git push; fi",
+        ):
+            with self.subTest(command=command):
+                res = self.push_from_elsewhere(command)
+                self.assertEqual(res.returncode, 2, res.stderr)
+                self.assertIn("secretcanaryterm", res.stderr)
+
+    def test_leaves_alone_a_repo_that_is_not_being_pushed(self):
+        r = self.repo
+        for command in (
+            "git push",
+            f"(cd {r} && git status); git push",
+            f"cd {r} && git status && cd - && git push",
+            f"git -C {r} status && git push",
+            f"git -C {r} log --grep push",
+        ):
+            with self.subTest(command=command):
+                res = self.push_from_elsewhere(command)
+                self.assertEqual(res.returncode, 0, res.stderr)
+
+    def test_an_unreadable_folder_falls_back_to_the_current_one(self):
+        payload = json.dumps({
+            "tool_input": {"command": "cd $(git rev-parse --show-toplevel) && git push"},
+            "cwd": self.repo,
+        })
+        res = run_script(
+            "privacy-guard.py",
+            payload,
+            {"CALM_PRIVACY_TERMS": self.terms, "CALM_PRIVACY_SKIP": self.skip},
+        )
+        self.assertEqual(res.returncode, 2)
+
     def test_malformed_json_fails_open(self):
         res = run_script("privacy-guard.py", "not-json")
         self.assertEqual(res.returncode, 0)
